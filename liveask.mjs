@@ -7,11 +7,11 @@ const calls = [];
 p.on('request', (r) => { if (r.url().includes('workers.dev')) calls.push(r.method() + ' ' + r.url()); });
 p.on('console', (m) => { if (m.type() === 'error') console.log('console error:', m.text().slice(0, 200)); });
 await p.setViewport({ width: 1440, height: 950, deviceScaleFactor: 1 });
-await p.goto('https://sid13sst.github.io/ai-infra-learning-platform/#/topic/a8-pytest', { waitUntil: 'networkidle0' });
+await p.goto('https://sid13sst.github.io/ai-infra-learning-platform/#/topic/a4-iterators', { waitUntil: 'networkidle0' });
 await sleep(800);
 await p.click('.drawer-toggle');
 await sleep(400);
-await p.type('.drawer-foot input', 'What does pytest fixture scope control, and when should a fixture be function scoped?', { delay: 8 });
+await p.type('.drawer-foot input', 'Why does a generator keep its state between calls, and what happens when it is exhausted?', { delay: 8 });
 await sleep(200);
 await p.click('.drawer-foot button');
 for (let i = 0; i < 60; i += 1) {

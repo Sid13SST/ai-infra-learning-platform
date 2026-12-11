@@ -97,6 +97,11 @@ function buildIndex() {
 
 /** Lightweight BM25-style retrieval over the platform's own content. */
 export function retrieve(query: string, k = 6): Chunk[] {
+  return retrieveScored(query, k).map((hit) => hit.chunk);
+}
+
+/** Same retrieval with the BM25 score, so callers can judge relevance. */
+export function retrieveScored(query: string, k = 6): { chunk: Chunk; score: number }[] {
   if (!index || !docFreq) buildIndex();
   const docs = index as { chunk: Chunk; terms: Map<string, number>; length: number }[];
   const df = docFreq as Map<string, number>;
@@ -117,8 +122,7 @@ export function retrieve(query: string, k = 6): Chunk[] {
   return scored
     .filter((s) => s.score > 0)
     .sort((a, b) => b.score - a.score)
-    .slice(0, k)
-    .map((s) => s.chunk);
+    .slice(0, k);
 }
 
 export function nearestTopics(query: string, k = 3) {

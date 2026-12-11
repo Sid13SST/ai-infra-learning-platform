@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { useApp } from '../store/state';
-import { retrieve, nearestTopics, type Chunk } from '../ai/retrieval';
-import { buildGroundedSystemPrompt, providers, type ChatMessage } from '../ai/providers';
+import { retrieveScored, nearestTopics, type Chunk } from '../ai/retrieval';
+import { buildAssistantSystemPrompt, providers, type ChatMessage } from '../ai/providers';
 
 interface Entry {
   role: 'user' | 'assistant' | 'note';
@@ -60,7 +60,11 @@ export function ChatDrawer() {
     if (!question || busy) return;
     setInput('');
     setEntries((prev) => [...prev, { role: 'user', text: question }]);
-    const chunks = retrieve(question, 6);
+    // platform notes are a hint, never a gate: weak matches are dropped, and a
+    // question the curriculum knows nothing about is still answered normally
+    const chunks = retrieveScored(question, 6)
+      .filter((hit) => hit.score >= 8)
+      .map((hit) => hit.chunk);
 
     if (!canAsk) {
       const nearest = nearestTopics(question, 3);
@@ -69,28 +73,16 @@ export function ChatDrawer() {
         {
           role: 'note',
           text: chunks.length
-            ? 'No model configured, so this is local search over the platform content, not a generated answer. The passages below are the closest matches, with their sources.'
-            : `The platform does not cover this yet. Nearest topics: ${nearest.map((n) => n.topicTitle).join(', ') || 'none found'}.`,
+            ? 'No model is available right now, so this is local search over the platform content instead of a written answer. The passages below are the closest matches, with their sources.'
+            : `No model is available right now, and the platform content has nothing close. Nearest topics: ${nearest.map((n) => n.topicTitle).join(', ') || 'none found'}.`,
           passages: chunks.slice(0, 4),
         },
       ]);
       return;
     }
 
-    if (chunks.length === 0) {
-      const nearest = nearestTopics(question, 3);
-      setEntries((prev) => [
-        ...prev,
-        {
-          role: 'note',
-          text: `The platform does not cover this yet, so there is nothing grounded to answer from. Nearest topics: ${nearest.map((n) => n.topicTitle).join(', ') || 'none found'}.`,
-        },
-      ]);
-      return;
-    }
-
     setBusy(true);
-    const system = buildGroundedSystemPrompt(chunks.map((c) => ({ topicTitle: c.topicTitle, kind: c.kind, text: c.text, sources: c.sources })));
+    const system = buildAssistantSystemPrompt(chunks.map((c) => ({ topicTitle: c.topicTitle, kind: c.kind, text: c.text, sources: c.sources })));
     const messages: ChatMessage[] = [...historyRef.current, { role: 'user', content: question }];
     try {
       let answer: string;
@@ -110,7 +102,7 @@ export function ChatDrawer() {
         ...prev,
         {
           role: 'note',
-          text: `The answer call failed (${message}). Falling back to local search over the platform content. Free models allow 20 requests a minute and 50 a day, so this can also mean the daily free quota is spent.`,
+          text: `The model call failed (${message}). Falling back to local search over the platform content for now. Free models allow 20 requests a minute and 50 a day, so this can also mean the daily free quota is spent.`,
           passages: chunks.slice(0, 4),
         },
       ]);
@@ -140,9 +132,9 @@ export function ChatDrawer() {
       <div className="drawer-body">
         {entries.length === 0 && (
           <div className="msg note">
-            Answers come only from this platform's lessons, quizzes and sources. Free mode answers through {provider.label} with no key of
-            your own; if the free quota runs out it searches the content locally and shows you the passages. It says so when the material
-            does not cover something.
+            Ask anything: code, infrastructure, general knowledge, study questions, your day. Free mode answers through {provider.label} with
+            no key of your own. When the question is about the topic you have open it also reads this platform's lesson notes and cites their
+            sources. It has no live data, so it will say plainly when something needs a live check.
           </div>
         )}
         {entries.map((entry, i) => (

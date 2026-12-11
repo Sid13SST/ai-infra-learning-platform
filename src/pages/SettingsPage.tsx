@@ -151,9 +151,10 @@ export function SettingsPage() {
           </div>
         </div>
         <p className="tiny dim">
-          The assistant is instructed to answer only from this platform's content, to name the topic and sources it used, and to say
-          plainly when the material does not cover a question. Free models allow 20 requests a minute and 50 a day; when that runs out,
-          or the proxy cannot be reached, it falls back to local search.
+          The assistant answers any question. When the question is about the topic you have open it also reads this platform's lesson notes
+          and cites their sources, but it is not limited to them. It has no live data, so it says plainly when something needs a live check
+          instead of inventing a figure. Free models allow 20 requests a minute and 50 a day; when that runs out, or the proxy cannot be
+          reached, it falls back to local search over the platform content.
         </p>
       </section>
 
