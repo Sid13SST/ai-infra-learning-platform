@@ -11,6 +11,8 @@ import { InterviewPage } from './pages/InterviewPage';
 import { Analytics } from './pages/Analytics';
 import { SettingsPage } from './pages/SettingsPage';
 import { ChatDrawer } from './components/ChatDrawer';
+import { makePlan } from './store/selectors';
+import { todayIso } from './store/dates';
 
 function useRoute() {
   const read = () => window.location.hash.replace(/^#/, '') || '/';
@@ -50,6 +52,7 @@ export default function App() {
   const route = useRoute();
   const { state } = useApp();
   const due = useMemo(() => dueReviews(state).length, [state]);
+  const weekNumber = useMemo(() => makePlan(state).byDate[todayIso()]?.week ?? 1, [state.settings]);
   const [sheetOpen, setSheetOpen] = useState(false);
 
   const isActive = (path: string) => (path === '/' ? route === '/' : route.startsWith(path));
@@ -77,6 +80,11 @@ export default function App() {
             <div className="brand-name">AI Infrastructure</div>
             <div className="brand-sub">personal learning platform</div>
           </div>
+        </div>
+        <div className="rail-week">
+          <div className="rail-week-num">W{String(weekNumber).padStart(2, '0')}</div>
+          <div className="rail-week-label">current week</div>
+          <div className="rail-week-of">of 24</div>
         </div>
         <nav className="nav" aria-label="Sections">
           {NAV.map((item) => (

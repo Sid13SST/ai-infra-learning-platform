@@ -3,23 +3,23 @@
    ============================================================ */
 :root {
   /* surfaces */
-  --bg: #0a0b0e;
-  --surface: #101318;
-  --raised: #151a21;
-  --inset: #0c0f14;
-  --border: #212832;
-  --border-strong: #2e3744;
+  --bg: #121110;
+  --surface: #1a1815;
+  --raised: #221f1b;
+  --inset: #171512;
+  --border: #2c2823;
+  --border-strong: #443d34;
 
   /* text */
-  --text: #e9ebef;
-  --text-2: #a4adba;
-  --text-3: #75808e;
+  --text: #f5f2ea;
+  --text-2: rgba(245, 242, 234, 0.68);
+  --text-3: rgba(245, 242, 234, 0.44);
 
   /* semantic colour */
-  --primary: #d9a44c;
-  --primary-ink: #191307;
-  --primary-soft: rgba(217, 164, 76, 0.12);
-  --primary-line: rgba(217, 164, 76, 0.34);
+  --primary: #e8b25c;
+  --primary-ink: #1a1408;
+  --primary-soft: rgba(232, 178, 92, 0.14);
+  --primary-line: rgba(232, 178, 92, 0.42);
   --success: #63c48b;
   --success-soft: rgba(99, 196, 139, 0.12);
   --warning: #dda45c;
@@ -557,3 +557,110 @@ pre code { background: none; border: 0; padding: 0; font-size: var(--t-sm); }
   .grid-4 .card-title { font-size: 10px; letter-spacing: 0.06em; }
   .grid-4 .tiny { font-size: 10px; line-height: 1.35; }
 }
+
+/* ============================================================
+   Editorial layer: structure comes from type, rules and space.
+   Surfaces are only used where things are genuinely grouped.
+   ============================================================ */
+body { font-size: 16px; }
+
+.page { max-width: 1120px; }
+.page-head { padding-bottom: var(--s4); border-bottom: 1px solid var(--border); margin-bottom: var(--s5); }
+.page-kicker { font-size: var(--t-xs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-3); }
+.page-title { font-size: 40px; line-height: 1.05; letter-spacing: -0.03em; font-weight: var(--w-semibold); margin: var(--s2) 0 var(--s2); }
+.page-lede { font-size: 16px; color: var(--text-2); max-width: 72ch; margin: 0; }
+
+.section { padding: var(--s5) 0; border-top: 1px solid var(--border); }
+.section:first-of-type { border-top: 0; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); margin-bottom: var(--s3); }
+.section-title { font-size: var(--t-xs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-3); font-weight: var(--w-medium); }
+.section-note { font-size: var(--t-sm); color: var(--text-3); }
+
+/* number strip: plain figures separated by rules, not cards */
+.strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.strip-cell { padding: var(--s3) var(--s4) var(--s3) 0; border-right: 1px solid var(--border); }
+.strip-cell:last-child { border-right: 0; }
+.strip-cell + .strip-cell { padding-left: var(--s4); }
+.strip-label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3); }
+.strip-value { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 30px; font-weight: var(--w-medium); line-height: 1.15; letter-spacing: -0.02em; }
+.strip-value small { font-size: 13px; color: var(--text-3); letter-spacing: 0; }
+.strip-sub { font-size: var(--t-xs); color: var(--text-3); }
+
+/* schedule: time / block / topic / action */
+.schedule { display: flex; flex-direction: column; }
+.sched-row { display: grid; grid-template-columns: 76px 1fr 92px; gap: var(--s3); align-items: baseline; padding: var(--s3) 0; border-bottom: 1px solid var(--border); }
+.sched-row:last-child { border-bottom: 0; }
+.sched-time { font-family: var(--mono); font-size: var(--t-xs); color: var(--text-3); font-variant-numeric: tabular-nums; }
+.sched-block { font-size: 15px; color: var(--text-2); }
+.sched-topic { display: block; font-size: 13px; color: var(--text-3); margin-top: 2px; }
+.sched-action { text-align: right; }
+.sched-row.now { border-left: 2px solid var(--primary); padding-left: var(--s3); margin-left: calc(-1 * var(--s3)); }
+.sched-row.now .sched-block { color: var(--text); font-size: 17px; }
+.sched-row.now .sched-time { color: var(--primary); }
+
+/* lists without boxes */
+.line-list { display: flex; flex-direction: column; }
+.line { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); padding: var(--s2) 0; border-bottom: 1px solid var(--border); font-size: 15px; }
+.line:last-child { border-bottom: 0; }
+.line a { color: var(--text); }
+.line a:hover { color: var(--primary); text-decoration: none; }
+.line-meta { font-family: var(--mono); font-size: var(--t-xs); color: var(--text-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* curriculum entries */
+.week-entry { padding: var(--s4) 0; border-top: 1px solid var(--border); display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: var(--s4); }
+.week-entry:first-child { border-top: 0; }
+.week-num { font-family: var(--mono); font-size: 26px; line-height: 1; color: var(--text-3); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.week-entry.open .week-num, .week-entry.done .week-num { color: var(--text); }
+.week-name { font-size: 19px; font-weight: var(--w-semibold); letter-spacing: -0.01em; margin: 0 0 2px; }
+.week-focus { font-size: 14px; color: var(--text-2); margin: 0; }
+.week-meta { font-family: var(--mono); font-size: var(--t-xs); color: var(--text-3); display: flex; gap: var(--s3); flex-wrap: wrap; margin-top: var(--s2); }
+.topic-line { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s3); align-items: baseline; padding: var(--s2) 0; border-bottom: 1px solid var(--border); font-size: 15px; }
+.topic-line:last-child { border-bottom: 0; }
+.topic-line.locked a { color: var(--text-3); }
+.topic-line .topic-note { font-size: var(--t-xs); color: var(--text-3); }
+
+/* report rows (analytics) */
+.report { display: flex; flex-direction: column; }
+.report-row { display: grid; grid-template-columns: 220px minmax(0, 1fr) 64px; gap: var(--s3); align-items: center; padding: var(--s2) 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+.report-row:last-child { border-bottom: 0; }
+.report-row .val { font-family: var(--mono); font-size: var(--t-xs); color: var(--text-3); text-align: right; font-variant-numeric: tabular-nums; }
+.rule-bar { height: 3px; background: var(--border); border-radius: 0; }
+.rule-bar > span { display: block; height: 100%; background: var(--text-2); }
+.rule-bar.primary > span { background: var(--primary); }
+
+/* topic reading column */
+.reading { max-width: 74ch; }
+.reading h3 { font-size: 17px; margin-bottom: var(--s2); }
+.reading p { font-size: 16px; line-height: 1.65; color: var(--text-2); }
+.reading li { font-size: 16px; color: var(--text-2); }
+.reading strong { color: var(--text); }
+
+/* left rail with the current week numeral */
+.rail-week { padding: 0 var(--s2) var(--s4); }
+.rail-week-num { font-family: var(--mono); font-size: 44px; line-height: 0.9; letter-spacing: -0.04em; color: var(--text); font-variant-numeric: tabular-nums; }
+.rail-week-label { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-3); margin-top: var(--s2); }
+.rail-week-of { font-size: var(--t-xs); color: var(--text-3); }
+
+@media (max-width: 860px) {
+  .page-title { font-size: 30px; }
+  .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .strip-cell { padding: var(--s3) var(--s3) var(--s3) 0; }
+  .strip-cell:nth-child(2n) { border-right: 0; padding-left: var(--s3); }
+  .strip-cell:nth-child(n + 3) { border-top: 1px solid var(--border); }
+  .strip-value { font-size: 24px; }
+  .sched-row { grid-template-columns: 58px 1fr; }
+  .sched-action { grid-column: 2; text-align: left; margin-top: var(--s1); }
+  .week-entry { grid-template-columns: 52px minmax(0, 1fr); gap: var(--s3); }
+  .week-num { font-size: 20px; }
+  .week-name { font-size: 17px; }
+  .report-row { grid-template-columns: minmax(0, 1fr) 52px; }
+  .report-row .rule-bar { grid-column: 1 / -1; }
+  .rail-week { display: none; }
+}
+
+/* palette discipline: two ink levels above, one accent, one status colour */
+.pill.teal { color: var(--info); border-color: rgba(95, 168, 221, 0.3); background: rgba(95, 168, 221, 0.1); }
+.page-title { font-size: 44px; letter-spacing: -0.035em; }
+.week-name { font-size: 21px; }
+.strip-value { font-size: 34px; }
+@media (max-width: 860px) { .page-title { font-size: 32px; } .strip-value { font-size: 26px; } }

@@ -6,7 +6,7 @@ import { topicById, modules } from '../data/curriculum';
 import { lessonByTopic } from '../data/lessons';
 import { questionsByTopic } from '../data/questions';
 import { fmtShort } from '../store/dates';
-import { Card, MasteryBadge, Pill, PromptText, Rich, SourceList } from '../components/ui';
+import { MasteryBadge, Pill, PromptText, Rich, SourceList } from '../components/ui';
 import { QuizRunner } from '../components/Quiz';
 
 type Tab = 'learn' | 'practice' | 'test' | 'assess';
@@ -23,7 +23,7 @@ export function TopicPage({ topicId }: { topicId: string }) {
 
   if (!topic) {
     return (
-      <div className="main-wide">
+      <div className="page">
         <h1>Topic not found</h1>
         <a href="#/curriculum">Back to curriculum</a>
       </div>
@@ -39,14 +39,14 @@ export function TopicPage({ topicId }: { topicId: string }) {
   const questionCount = questionsByTopic(topic.id).length;
 
   return (
-    <div className="main-wide">
-      <div className="topbar">
+    <div className="page">
+      <header className="page-head">
         <div style={{ minWidth: 0 }}>
-          <div className="eyebrow">
+          <div className="page-kicker">
             <a href="#/curriculum">Curriculum</a> / week {topic.week} / module {topic.module}
           </div>
-          <h1>{topic.title}</h1>
-          <div className="row wrap sub" style={{ gap: 6 }}>
+          <h1 className="page-title">{topic.title}</h1>
+          <div className="week-meta" style={{ gap: 12 }}>
             <Pill>{module?.name}</Pill>
             <Pill>{topic.hours}h planned</Pill>
             {due && <Pill tone="warn">planned {fmtShort(due)}</Pill>}
@@ -55,15 +55,15 @@ export function TopicPage({ topicId }: { topicId: string }) {
           </div>
         </div>
         <MasteryBadge level={topicLevel(state, topic.id)} />
-      </div>
+      </header>
 
       {!unlocked && (
-        <Card className="card-tight" title="Prerequisites not met">
+        <section className="section"><div className="section-head"><span className="section-title">Prerequisites not met</span></div>
           <p className="small">
             This topic unlocks once its foundations reach practicing level: {missing.map((m) => m.title).join(', ')}.
             You can still read ahead; the platform keeps the order visible because later material assumes it.
           </p>
-        </Card>
+        </section>
       )}
 
       <div className="tabs">
@@ -75,17 +75,17 @@ export function TopicPage({ topicId }: { topicId: string }) {
       </div>
 
       {tab === 'learn' && (
-        <div className="stack">
-          <Card title="Learning objectives">
+        <div className="reading">
+          <section className="section"><div className="section-head"><span className="section-title">Learning objectives</span></div>
             <ul style={{ marginBottom: 0 }}>
               {topic.objectives.map((objective) => <li key={objective} className="small">{objective}</li>)}
             </ul>
-          </Card>
+          </section>
 
           {lesson ? (
             <>
               {lesson.sections.map((section) => (
-                <Card key={section.heading} title={section.heading}>
+                <section className="section"><div className="section-head"><span className="section-title">Details</span></div>
                   {section.paragraphs.map((paragraph) => (
                     <p className="small" key={paragraph.slice(0, 40)}><Rich text={paragraph} /></p>
                   ))}
@@ -94,10 +94,10 @@ export function TopicPage({ topicId }: { topicId: string }) {
                       {section.bullets.map((bullet) => <li key={bullet} className="small"><Rich text={bullet} /></li>)}
                     </ul>
                   )}
-                </Card>
+                </section>
               ))}
 
-              <Card title="Worked examples">
+              <section className="section"><div className="section-head"><span className="section-title">Worked examples</span></div>
                 <div className="stack">
                   {lesson.examples.map((example) => (
                     <div key={example.title}>
@@ -107,15 +107,15 @@ export function TopicPage({ topicId }: { topicId: string }) {
                     </div>
                   ))}
                 </div>
-              </Card>
+              </section>
 
               <div className="grid grid-2">
-                <Card title="Where this shows up in real work">
+                <section className="section"><div className="section-head"><span className="section-title">Where this shows up in real work</span></div>
                   <ul style={{ marginBottom: 0 }}>
                     {lesson.useCases.map((useCase) => <li key={useCase} className="small"><Rich text={useCase} /></li>)}
                   </ul>
-                </Card>
-                <Card title="Common mistakes">
+                </section>
+                <section className="section"><div className="section-head"><span className="section-title">Common mistakes</span></div>
                   <div className="stack">
                     {lesson.mistakes.map((mistake) => (
                       <div key={mistake.mistake}>
@@ -125,17 +125,17 @@ export function TopicPage({ topicId }: { topicId: string }) {
                       </div>
                     ))}
                   </div>
-                </Card>
+                </section>
               </div>
 
-              <Card title="Interview questions to be able to answer">
+              <section className="section"><div className="section-head"><span className="section-title">Interview questions to be able to answer</span></div>
                 <ul style={{ marginBottom: 0 }}>
                   {lesson.interviewQuestions.map((question) => <li key={question} className="small">{question}</li>)}
                 </ul>
-              </Card>
+              </section>
             </>
           ) : (
-            <Card title="Lesson in progress">
+            <section className="section"><div className="section-head"><span className="section-title">Lesson in progress</span></div>
               <p className="small">
                 The lesson for this topic is being written. What exists now is the structure: objectives, prerequisites,
                 the planned date and deadline, and the reference sources the lesson will be built from. Nothing here is
@@ -145,15 +145,15 @@ export function TopicPage({ topicId }: { topicId: string }) {
                 You can still use the topic for planning: mark it when you have studied it elsewhere, and the schedule and
                 prerequisites stay honest.
               </p>
-            </Card>
+            </section>
           )}
 
-          <Card title="Sources">
+          <section className="section"><div className="section-head"><span className="section-title">Sources</span></div>
             <SourceList
               sources={lesson?.sources ?? topic.sources}
               note={lesson ? 'Every claim in this lesson was written against these references; links were checked on the date shown.' : 'These are the references the lesson will be written against. They are official documentation or the project repository itself.'}
             />
-          </Card>
+          </section>
         </div>
       )}
 
@@ -165,7 +165,7 @@ export function TopicPage({ topicId }: { topicId: string }) {
                 const key = `${topic.id}#${index}`;
                 const status = state.exercises[key]?.status;
                 return (
-                  <Card key={exercise.prompt.slice(0, 40)} title={exercise.kind === 'coding' ? 'Coding exercise' : 'Debugging exercise'}>
+                  <section className="section"><div className="section-head"><span className="section-title">Details</span></div>
                     <PromptText text={exercise.prompt} />
                     <details>
                       <summary className="small" style={{ cursor: 'pointer' }}>Show the reference solution</summary>
@@ -181,10 +181,10 @@ export function TopicPage({ topicId }: { topicId: string }) {
                         {status === 'needs-work' ? 'Needs another pass' : 'Needs another pass'}
                       </button>
                     </div>
-                  </Card>
+                  </section>
                 );
               })}
-              <Card title="Practical task evidence">
+              <section className="section"><div className="section-head"><span className="section-title">Practical task evidence</span></div>
                 <p className="small muted">
                   Level 4 needs a practical task, not only quiz answers. Tick this when you have written and run the exercise yourself.
                 </p>
@@ -196,7 +196,7 @@ export function TopicPage({ topicId }: { topicId: string }) {
                   <input type="checkbox" checked={!!tp?.explainDone} onChange={(e) => setExplain(topic.id, e.target.checked)} style={{ width: 'auto' }} />
                   <span className="small">I can explain this topic out loud without notes (level 3 evidence)</span>
                 </label>
-              </Card>
+              </section>
             </>
           ) : (
             <div className="empty">Exercises ship with the lesson for this topic.</div>
@@ -206,18 +206,18 @@ export function TopicPage({ topicId }: { topicId: string }) {
 
       {tab === 'test' && <QuizRunner topicId={topic.id} mode="practice" />}
       {tab === 'assess' && (
-        <div className="stack">
-          <Card title="Final assessment">
+        <div className="reading">
+          <section className="section"><div className="section-head"><span className="section-title">Final assessment</span></div>
             <p className="small muted">
               Closed questions only, no hints, 80% to pass. Passing records the assessment that levels 3 and 4 depend on.
               Open-ended questions stay in practice mode, where the model answer and rubric are visible after you answer.
             </p>
-          </Card>
+          </section>
           <QuizRunner topicId={topic.id} mode="assessment" />
         </div>
       )}
 
-      <Card title="Mastery evidence" className="card-tight">
+      <section className="section"><div className="section-head"><span className="section-title">Mastery evidence</span></div>
         <div className="evidence">
           {levelEvidence(tp).map((item) => (
             <div className={`evidence-item ${item.done ? 'done' : ''}`} key={item.label}>
@@ -229,7 +229,7 @@ export function TopicPage({ topicId }: { topicId: string }) {
         <p className="tiny dim" style={{ marginTop: 10 }}>
           Current level: {LEVEL_NAMES[topicLevel(state, topic.id)]}. Levels are granted by evidence, not by opening a page.
         </p>
-      </Card>
+      </section>
     </div>
   );
 }

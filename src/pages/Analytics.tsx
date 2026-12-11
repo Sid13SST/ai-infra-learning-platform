@@ -6,7 +6,7 @@ import { lessons } from '../data/lessons';
 import { projects } from '../data/projects';
 import { interviewCategories } from '../data/interview';
 import { fmtShort, todayIso, daysBetween, addDays } from '../store/dates';
-import { Bar, Card, MasteryBadge, Pill, Stat } from '../components/ui';
+import { Bar, Card, MasteryBadge, Pill } from '../components/ui';
 import { computeLevel, LEVEL_SHORT } from '../store/mastery';
 
 export function Analytics() {
@@ -92,32 +92,25 @@ export function Analytics() {
   });
 
   return (
-    <div className="main-wide">
-      <div className="topbar">
-        <div>
-          <div className="eyebrow">Progress tracker</div>
-          <h1>Analytics</h1>
-          <div className="sub">Every number here is computed from your own answers, assessments, exercises, projects and study log.</div>
-        </div>
+    <div className="page">
+      <header className="page-head">
+        <div className="page-kicker">Progress</div>
+        <h1 className="page-title">Analytics</h1>
+        <p className="page-lede">Every number here is computed from your own answers, assessments, exercises, projects and study log. Nothing is estimated.</p>
+      </header>
+
+      <div className="strip" style={{ marginBottom: 8 }}>
+        <div className="strip-cell"><div className="strip-label">Completion</div><div className="strip-value">{summary.completionPct}<small>%</small></div><div className="strip-sub">{summary.mastered} of {summary.total} at implement level</div></div>
+        <div className="strip-cell"><div className="strip-label">Assessments</div><div className="strip-value">{summary.assessmentAvg === null ? '-' : summary.assessmentAvg}<small>{summary.assessmentAvg === null ? '' : '%'}</small></div><div className="strip-sub">{summary.assessmentsTaken} taken</div></div>
+        <div className="strip-cell"><div className="strip-label">Revision due</div><div className="strip-value">{summary.due}</div><div className="strip-sub">topics in the queue</div></div>
+        <div className="strip-cell"><div className="strip-label">Weeks late</div><div className="strip-value">{summary.overdueWeeks.length}</div><div className="strip-sub">deadline passed, unfinished</div></div>
       </div>
 
-      <div className="grid grid-4" style={{ marginBottom: 16 }}>
-        <Stat label="Overall completion" value={`${summary.completionPct}%`} sub={`${summary.mastered} of ${summary.total} topics at implement level`} tone="accent" />
-        <Stat label="Assessment average" value={summary.assessmentAvg === null ? '-' : `${summary.assessmentAvg}%`} sub={`${summary.assessmentsTaken} assessments taken`} tone="teal" />
-        <Stat label="Revision backlog" value={summary.due} sub="topics due now" tone={summary.due > 3 ? 'warn' : ''} />
-        <Stat label="Overdue weeks" value={summary.overdueWeeks.length} sub="deadline passed with unfinished topics" tone={summary.overdueWeeks.length ? 'danger' : 'ok'} />
-      </div>
-
-      <div className="grid grid-4" style={{ marginBottom: 16 }}>
-        <Stat
-          label="Coding exercises"
-          value={`${exerciseStats.done}/${exerciseStats.total}`}
-          sub={exerciseStats.needsWork ? `${exerciseStats.needsWork} need another pass` : 'all solved so far'}
-          tone={exerciseStats.total > 0 && exerciseStats.done === exerciseStats.total ? 'ok' : ''}
-        />
-        <Stat label="Project milestones" value={`${projectStats.done}/${projectStats.total}`} sub={`${projects.length} projects tracked`} tone="teal" />
-        <Stat label="Quiz accuracy" value={summary.quizAttempts ? `${Math.round((summary.quizCorrect / summary.quizAttempts) * 100)}%` : '-'} sub={`${summary.quizAttempts} answers recorded`} />
-        <Stat label="Study time this week" value={`${Math.round(summary.weeklyMinutes / 60)}h`} sub={`target ${Math.round(summary.targetMinutes / 60)}h`} tone={summary.weeklyMinutes >= summary.targetMinutes ? 'ok' : ''} />
+      <div className="strip" style={{ marginBottom: 8 }}>
+        <div className="strip-cell"><div className="strip-label">Exercises</div><div className="strip-value">{exerciseStats.done}<small>/{exerciseStats.total}</small></div><div className="strip-sub">{exerciseStats.needsWork} need another pass</div></div>
+        <div className="strip-cell"><div className="strip-label">Milestones</div><div className="strip-value">{projectStats.done}<small>/{projectStats.total}</small></div><div className="strip-sub">across five projects</div></div>
+        <div className="strip-cell"><div className="strip-label">Quiz accuracy</div><div className="strip-value">{summary.quizAttempts ? Math.round((summary.quizCorrect / summary.quizAttempts) * 100) : '-'}<small>%</small></div><div className="strip-sub">{summary.quizAttempts} answers</div></div>
+        <div className="strip-cell"><div className="strip-label">This week</div><div className="strip-value">{Math.round(summary.weeklyMinutes / 60)}<small>h</small></div><div className="strip-sub">of {Math.round(summary.targetMinutes / 60)}h target</div></div>
       </div>
 
       <div className="grid grid-2" style={{ alignItems: 'start' }}>
