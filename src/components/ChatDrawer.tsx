@@ -131,8 +131,9 @@ export function ChatDrawer() {
       <div className="drawer-body">
         {entries.length === 0 && (
           <div className="msg note">
-            Answers come only from this platform's lessons, quizzes and sources. Free mode answers through {provider.label} with no key of your own;
-            without one it searches the content locally and shows you the passages. It says so when the material does not cover something.
+            Answers come only from this platform's lessons, quizzes and sources. Free mode answers through {provider.label} with no key of
+            your own; if the free quota runs out it searches the content locally and shows you the passages. It says so when the material
+            does not cover something.
           </div>
         )}
         {entries.map((entry, i) => (
