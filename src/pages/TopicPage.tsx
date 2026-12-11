@@ -7,7 +7,7 @@ import { lessonByTopic } from '../data/lessons';
 import { questionsByTopic } from '../data/questions';
 import { fmtShort } from '../store/dates';
 import { MasteryBadge, Pill, PromptText, Rich, SourceList } from '../components/ui';
-import { QuizRunner } from '../components/Quiz';
+import { QuizRunner, ScenarioPractice } from '../components/Quiz';
 
 type Tab = 'learn' | 'practice' | 'test' | 'assess';
 
@@ -204,6 +204,17 @@ export function TopicPage({ topicId }: { topicId: string }) {
         </div>
       )}
 
+      {tab === 'practice' && (
+        <section className="section" id="scenario">
+          <div className="section-head"><span className="section-title">Debug and apply</span></div>
+          <p className="small muted">
+            Level 5 needs two correct scenario answers and a revision interval of 2. Scenario questions are open-ended: they are listed
+            here in full rather than mixed into a random practice round.
+          </p>
+          <ScenarioPractice topicId={topic.id} />
+        </section>
+      )}
+
       {tab === 'test' && <QuizRunner topicId={topic.id} mode="practice" />}
       {tab === 'assess' && (
         <div className="reading">
@@ -228,6 +239,23 @@ export function TopicPage({ topicId }: { topicId: string }) {
         </div>
         <p className="tiny dim" style={{ marginTop: 10 }}>
           Current level: {LEVEL_NAMES[topicLevel(state, topic.id)]}. Levels are granted by evidence, not by opening a page.
+        </p>
+        <div className="row wrap" style={{ marginTop: 12 }}>
+          <button
+            className="sm"
+            onClick={() => {
+              setTab('practice');
+              window.setTimeout(() => document.getElementById('scenario')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+            }}
+          >
+            Answer the scenario questions
+          </button>
+          <a className="btn sm ghost" href="#/revision" style={{ textDecoration: 'none' }}>Open the revision queue</a>
+        </div>
+        <p className="tiny dim" style={{ marginTop: 8 }}>
+          The revision interval moves one step each time you press "I recalled it" in the revision queue. The first review is due the day
+          after you open a topic, the next three days after that, so reaching 2 takes two passed reviews on two different days. "Needs work"
+          resets it to zero.
         </p>
       </section>
     </div>

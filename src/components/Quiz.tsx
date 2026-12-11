@@ -228,3 +228,33 @@ export function QuizRunner({ topicId, mode }: { topicId: string; mode: 'practice
     </div>
   );
 }
+
+/**
+ * Scenario questions, surfaced directly instead of through adaptive selection.
+ * Level 5 requires two correct scenario answers, so this list has to be
+ * reachable without passing a gate first.
+ */
+export function ScenarioPractice({ topicId }: { topicId: string }) {
+  const { state, recordAnswer } = useApp();
+  const scenarios = questionsByTopic(topicId).filter((q) => q.kind === 'scenario');
+  const correct = state.topics[topicId]?.scenarioCorrect ?? 0;
+
+  if (scenarios.length === 0) {
+    return <div className="empty">No scenario questions for this topic yet.</div>;
+  }
+
+  return (
+    <div className="stack">
+      <p className="small muted">
+        {correct} of 2 correct recorded for this topic. These are open questions: answer out loud or in writing first, then open the
+        model answer and tick the rubric honestly.
+      </p>
+      {scenarios.map((question, index) => (
+        <div key={question.id}>
+          <div className="tiny dim" style={{ marginBottom: 6 }}>Scenario {index + 1} of {scenarios.length}</div>
+          <QuestionCard question={question} onAnswered={(isCorrect) => recordAnswer(topicId, question, isCorrect)} />
+        </div>
+      ))}
+    </div>
+  );
+}

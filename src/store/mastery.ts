@@ -61,8 +61,8 @@ export function levelEvidence(tp: TopicProgress | undefined) {
         : 'Assessment: not taken (needs 80%)',
       done: !!tp.assessment && tp.assessment.score / tp.assessment.total >= 0.8,
     },
-    { label: `Scenario questions correct: ${tp.scenarioCorrect} of 2 needed`, done: tp.scenarioCorrect >= 2 },
-    { label: `Revision interval reached: ${tp.review.interval} of 2 needed for level 5`, done: tp.review.interval >= 2 },
+    { label: `Scenario questions correct: ${tp.scenarioCorrect} of 2 (Practice tab, Debug and apply)`, done: tp.scenarioCorrect >= 2 },
+    { label: `Revision interval reached: ${tp.review.interval} of 2 (pass a review in the revision queue, twice on different days)`, done: tp.review.interval >= 2 },
   ];
 }
 

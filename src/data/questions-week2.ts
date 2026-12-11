@@ -310,4 +310,23 @@ def test_clamp(value, expected):
     hints: ['What tool names the line that grew?', 'What structure grows with traffic?'],
     sources: MEM,
   },
+  // ---- scenario questions added so level 5 evidence is earnable ----
+  {
+    id: 'q-a8-5', topicId: 'a8-pytest', kind: 'scenario', difficulty: 3,
+    prompt: 'Every test in a file passes when run alone, and three of them fail in the full run. The file keeps a module-level dict that tests add entries to. Diagnose it, give the fix, and say how you prove the order no longer matters.',
+    modelAnswer: 'Module-level mutable state is shared by every test in the file, so a test that reads it depends on whichever tests ran before it. Fix it by moving that state into a fixture with function scope, which builds a fresh object per test, or by an autouse fixture that resets it before each test. Keep session scope only for setup that is expensive and read-only. Prove it by running the file in reverse or random order (pytest-randomly or -p no:randomly with a shuffled collection) and by running each test alone.',
+    rubric: ['Names shared module state as the cause', 'Moves the state into a function-scoped fixture', 'Proves independence by changing the run order'],
+    explanation: 'A test that depends on what ran before it is not a test of the code, it is a test of the order. Fresh state per test, with the widest scope reserved for immutable setup, is what makes the order irrelevant.',
+    hints: ['What does a module-level dict share between tests?', 'Which fixture scope gives a fresh object per test?'],
+    sources: PT,
+  },
+  {
+    id: 'q-a8-6', topicId: 'a8-pytest', kind: 'scenario', difficulty: 3,
+    prompt: 'A test reads an environment variable that an earlier test set with os.environ. It fails when run alone and passes in the suite. Fix it and explain the fixture scope you choose.',
+    modelAnswer: 'The test has a hidden dependency on a previous test\'s side effect: os.environ is process-wide and the earlier test never restored it. Fix it by setting the variable inside the test with monkeypatch.setenv, which pytest undoes after the test, or with a function-scoped fixture that does the same. Function scope is the right choice because the value must be applied per test and must not leak; session scope is only for values that never change and are expensive to build. Confirm by running the test alone and by running the file in a different order.',
+    rubric: ['Identifies the order dependency through os.environ', 'Uses monkeypatch.setenv or a function-scoped fixture', 'Explains why not session scope'],
+    explanation: 'Environment variables are process state, so a test that sets one without cleanup changes the world for everything after it. monkeypatch exists to make those edits per-test and reversible.',
+    hints: ['Who restores the variable after the first test?', 'What does monkeypatch do at teardown?'],
+    sources: PT,
+  },
 ];
