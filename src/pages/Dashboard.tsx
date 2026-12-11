@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { useApp } from '../store/state';
 import { makePlan, summarise, nextDeadlines, topicLevel } from '../store/selectors';
 import { fmtDate, fmtShort, todayIso, daysBetween } from '../store/dates';
-import { weeks, topicById } from '../data/curriculum';
+import { weeks, topicById, modules } from '../data/curriculum';
 import { projects } from '../data/projects';
 import { Pill } from '../components/ui';
 
@@ -98,7 +98,17 @@ export function Dashboard() {
                 <span className="sched-time">{clock(slot.start)}-{clock(slot.end)}</span>
                 <span className="sched-block">
                   {slot.label}
-                  {slot.topicId && <span className="sched-topic">{topicById.get(slot.topicId)?.title}</span>}
+                  {slot.topicId && (() => {
+                    const topic = topicById.get(slot.topicId);
+                    if (!topic) return null;
+                    // the block label often already carries the topic name; then the
+                    // second line names the module instead of repeating it
+                    if (slot.label.includes(topic.title)) {
+                      const module = modules.find((m) => m.id === topic.module);
+                      return <span className="sched-topic">{module ? `Module ${module.id} / ${module.name}` : null}</span>;
+                    }
+                    return <span className="sched-topic">{topic.title}</span>;
+                  })()}
                 </span>
                 <span className="sched-action">
                   <button className="sm ghost" onClick={() => logStudy(today, slot.minutes)}>Log {slot.minutes}m</button>
