@@ -150,7 +150,7 @@ export function ChatDrawer() {
       <div className="drawer-foot">
         <input
           value={input}
-          placeholder="Ask about a topic, a mistake, a quiz answer..."
+          placeholder="Ask anything: code, concepts, general questions..."
           onChange={(event) => setInput(event.target.value)}
           onKeyDown={(event) => { if (event.key === 'Enter') void ask(); }}
         />
