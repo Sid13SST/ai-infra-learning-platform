@@ -1,0 +1,127 @@
+import type { InterviewCategory } from '../types';
+
+export const interviewCategories: InterviewCategory[] = [
+  {
+    id: 'python',
+    title: 'Python',
+    minutesPerQuestion: 5,
+    prompts: [
+      { id: 'iv-py-1', question: 'What is the difference between `is` and `==`, and when does each matter?', keyPoints: ['`==` calls `__eq__`; `is` compares identity', 'Use `is` for None and sentinels', 'Interning makes `is` unreliable for values'] },
+      { id: 'iv-py-2', question: 'Explain mutable default arguments and how you avoid the bug.', keyPoints: ['Defaults evaluated once at definition', 'Shared across calls', 'Use None sentinel'] },
+      { id: 'iv-py-3', question: 'What happens when you iterate an exhausted generator, and how do you design around it?', keyPoints: ['Single pass; nothing yielded', 'Materialise or recreate', 'Laziness defers errors'] },
+      { id: 'iv-py-4', question: 'How does CPython free memory, and what does the GC add?', keyPoints: ['Reference counting frees immediately', 'Cycles need the collector', 'Generations reduce scan cost'] },
+      { id: 'iv-py-5', question: 'What does `@contextmanager` require you to get right?', keyPoints: ['try/finally around yield', 'Exception thrown at yield point', 'Cleanup always runs'] },
+      { id: 'iv-py-6', question: 'Why can a tuple containing a list not be a dict key?', keyPoints: ['Keys must be hashable', 'Tuple hash depends on elements', 'Tuple immutability is shallow'] },
+      { id: 'iv-py-7', question: 'How would you find and fix a memory leak in a long-running service?', keyPoints: ['Confirm growth with RSS over time', 'tracemalloc diff', 'Look for unbounded containers and retention'] },
+    ],
+  },
+  {
+    id: 'sql',
+    title: 'SQL',
+    minutesPerQuestion: 6,
+    prompts: [
+      { id: 'iv-sql-1', question: 'Write a query returning each customer and their most recent order date.', keyPoints: ['Window function or lateral join', 'Handle customers with no orders with a left join', 'Watch duplicates from multiple orders'] },
+      { id: 'iv-sql-2', question: 'What is the difference between INNER, LEFT and FULL joins, with an example where the choice changes the answer?', keyPoints: ['Row preservation semantics', 'NULL rows for missing matches', 'Filter placement in WHERE versus ON'] },
+      { id: 'iv-sql-3', question: 'Why might the planner ignore your index?', keyPoints: ['Low selectivity', 'Type mismatch or function on the column', 'Small table or stale statistics'] },
+      { id: 'iv-sql-4', question: 'Explain read committed versus repeatable read and one anomaly each prevents.', keyPoints: ['Non-repeatable read', 'Phantom reads at repeatable read in PostgreSQL', 'Serializable adds retries'] },
+      { id: 'iv-sql-5', question: 'How do you find duplicate rows and delete all but one?', keyPoints: ['Group by key with count', 'Window function row_number', 'Delete with a key, not a position'] },
+    ],
+  },
+  {
+    id: 'dsa-patterns',
+    title: 'DSA patterns',
+    minutesPerQuestion: 12,
+    prompts: [
+      { id: 'iv-dsa-1', question: 'Given a list of integers, return indices of the two numbers that sum to a target.', keyPoints: ['Hash map of seen values', 'One pass, O(n)', 'Handle duplicates'] },
+      { id: 'iv-dsa-2', question: 'Find the longest substring without repeating characters.', keyPoints: ['Sliding window with last-seen index', 'O(n)', 'Edge cases: empty, all same'] },
+      { id: 'iv-dsa-3', question: 'Search a rotated sorted array for a target.', keyPoints: ['Binary search with a sorted-half test', 'Boundary conditions', 'O(log n)'] },
+      { id: 'iv-dsa-4', question: 'Return the k most frequent elements in an array.', keyPoints: ['Count then heap or bucket', 'Complexity trade-off', 'Stable output not required'] },
+      { id: 'iv-dsa-5', question: 'Number of islands in a grid.', keyPoints: ['DFS or BFS with visited marking', 'O(rows*cols)', 'Iterative to avoid recursion limits'] },
+      { id: 'iv-dsa-6', question: 'Climbing stairs: count the ways with 1 or 2 steps.', keyPoints: ['Overlapping subproblems', 'Iterative DP with two variables', 'O(n) time, O(1) space'] },
+    ],
+  },
+  {
+    id: 'os',
+    title: 'Operating systems',
+    minutesPerQuestion: 6,
+    prompts: [
+      { id: 'iv-os-1', question: 'Process versus thread: what is shared and what is not?', keyPoints: ['Address space shared across threads', 'Registers and stack per thread', 'Isolation and failure blast radius'] },
+      { id: 'iv-os-2', question: 'What is a context switch and why does it cost?', keyPoints: ['Save and restore state', 'Cache and TLB effects', 'Frequency matters more than cost'] },
+      { id: 'iv-os-3', question: 'What are the four conditions for deadlock, and how do you break one?', keyPoints: ['Mutual exclusion, hold and wait, no preemption, circular wait', 'Ordering locks breaks circular wait', 'Timeouts as a fallback'] },
+      { id: 'iv-os-4', question: 'Stack versus heap: what lives where and what can go wrong?', keyPoints: ['Frames versus dynamic allocation', 'Stack overflow', 'Heap fragmentation and growth'] },
+      { id: 'iv-os-5', question: 'What is a file descriptor and how do you leak one?', keyPoints: ['Integer handle into the process table', 'Not closing files, sockets, cursors', 'Symptoms: EMFILE'] },
+    ],
+  },
+  {
+    id: 'networking',
+    title: 'Networking',
+    minutesPerQuestion: 6,
+    prompts: [
+      { id: 'iv-net-1', question: 'Walk through what happens when a client requests an HTTPS URL.', keyPoints: ['DNS resolution', 'TCP handshake', 'TLS handshake and certificate validation', 'HTTP request and response'] },
+      { id: 'iv-net-2', question: 'When would you use UDP instead of TCP?', keyPoints: ['Latency over reliability', 'Application-level recovery', 'Examples: DNS, media'] },
+      { id: 'iv-net-3', question: 'What does a reverse proxy do beyond forwarding?', keyPoints: ['TLS termination', 'Load balancing and retries', 'Buffering, limits, request ids'] },
+      { id: 'iv-net-4', question: 'Why does connection pooling matter for a database client?', keyPoints: ['Handshake and TLS cost', 'Server-side connection limits', 'Pool exhaustion behaviour'] },
+      { id: 'iv-net-5', question: 'How do you debug a timeout between two services?', keyPoints: ['Where the time goes: connect, TLS, first byte', 'Timeouts per hop', 'Traces and logs with correlation ids'] },
+    ],
+  },
+  {
+    id: 'concurrency',
+    title: 'Async and concurrency',
+    minutesPerQuestion: 7,
+    prompts: [
+      { id: 'iv-conc-1', question: 'How does an event loop run many coroutines on one thread?', keyPoints: ['Cooperative scheduling at await points', 'Readiness-based I/O', 'Blocking calls stall everything'] },
+      { id: 'iv-conc-2', question: 'What does the GIL prevent, and what does it not prevent?', keyPoints: ['One thread executes bytecode at a time', 'I/O concurrency still works', 'CPU-bound work needs processes'] },
+      { id: 'iv-conc-3', question: 'How does cancellation propagate in asyncio, and what must your cleanup do?', keyPoints: ['CancelledError raised at await', 'finally blocks run', 'Shielding when cleanup must finish'] },
+      { id: 'iv-conc-4', question: 'How do you bound concurrency when calling a slow provider?', keyPoints: ['Semaphore or worker pool', 'Queue depth as backpressure', 'Timeout per call'] },
+      { id: 'iv-conc-5', question: 'Describe a race condition you have seen and how it was fixed.', keyPoints: ['Concrete interleaving', 'Lock or atomic operation', 'Test that reproduces it'] },
+    ],
+  },
+  {
+    id: 'distributed',
+    title: 'Distributed systems scenarios',
+    minutesPerQuestion: 8,
+    prompts: [
+      { id: 'iv-dist-1', question: 'A queue backlog grows during peak traffic. Walk through your response.', keyPoints: ['Measure arrival versus service rate', 'Scale consumers or shed load', 'Protect the downstream'] },
+      { id: 'iv-dist-2', question: 'How do you make a job handler safe to run twice?', keyPoints: ['Idempotency key with uniqueness', 'Upsert semantics', 'Side effects recorded'] },
+      { id: 'iv-dist-3', question: 'What does at-least-once delivery force you to handle?', keyPoints: ['Duplicates', 'Ordering assumptions', 'Deduplication window'] },
+      { id: 'iv-dist-4', question: 'A dependency is timing out for 20 percent of calls. What do you change first?', keyPoints: ['Timeout budget', 'Circuit breaker and fallback', 'Retry amplification risk'] },
+      { id: 'iv-dist-5', question: 'How would you add a cache without breaking correctness?', keyPoints: ['Key design and TTL', 'Invalidation or versioned keys', 'Stampede protection'] },
+    ],
+  },
+  {
+    id: 'llm-infra',
+    title: 'LLM infrastructure',
+    minutesPerQuestion: 7,
+    prompts: [
+      { id: 'iv-llm-1', question: 'Design a gateway that fronts two LLM providers. What are its responsibilities?', keyPoints: ['Unified schema, routing, fallback', 'Rate limits and quotas', 'Usage, cost, tracing'] },
+      { id: 'iv-llm-2', question: 'What is the KV cache and why does it dominate GPU memory?', keyPoints: ['Stores attention keys and values per token', 'Grows with context and batch', 'Enables cheap decode steps'] },
+      { id: 'iv-llm-3', question: 'Explain prefill versus decode and the metrics each affects.', keyPoints: ['Prefill computes the prompt, affects time to first token', 'Decode emits tokens one at a time', 'Batching trades latency for throughput'] },
+      { id: 'iv-llm-4', question: 'How do you track cost per tenant when providers bill differently?', keyPoints: ['Normalise token counts', 'Record price per model and unit', 'Reconcile against provider invoices'] },
+      { id: 'iv-llm-5', question: 'A provider degrades and latency doubles. What should the gateway do?', keyPoints: ['Detect via latency and error metrics', 'Fail over within a latency budget', 'Avoid retry storms'] },
+      { id: 'iv-llm-6', question: 'How do you test an LLM gateway for reliability?', keyPoints: ['Regression prompts with properties', 'Fault injection on providers', 'Load test with percentiles'] },
+    ],
+  },
+  {
+    id: 'debugging',
+    title: 'Practical debugging',
+    minutesPerQuestion: 8,
+    prompts: [
+      { id: 'iv-dbg-1', question: 'An endpoint returns 500 for one tenant. How do you find the cause?', keyPoints: ['Reproduce with that input', 'Correlate logs by request id', 'Regression test after the fix'] },
+      { id: 'iv-dbg-2', question: 'p95 latency doubled after a deploy. How do you find the change?', keyPoints: ['Compare metrics before and after', 'Trace the slow hop', 'Bisect commits if needed'] },
+      { id: 'iv-dbg-3', question: 'A worker stops processing but does not crash. What do you check?', keyPoints: ['Heartbeat and queue depth', 'Stuck await or lock', 'Unacked messages'] },
+      { id: 'iv-dbg-4', question: 'Memory grows steadily. How do you prove the cause?', keyPoints: ['Soak test with RSS samples', 'Allocation diff', 'Bound the structure and re-measure'] },
+    ],
+  },
+  {
+    id: 'system-design',
+    title: 'System design (backend and AI infra)',
+    minutesPerQuestion: 12,
+    prompts: [
+      { id: 'iv-sd-1', question: 'Design a rate limiter for a public API.', keyPoints: ['Algorithm and burst behaviour', 'Where to enforce: edge or service', 'Key choice and storage'] },
+      { id: 'iv-sd-2', question: 'Design a background job system for 1 million jobs a day.', keyPoints: ['Queue and worker model', 'Retries and dead letters', 'Backpressure and monitoring'] },
+      { id: 'iv-sd-3', question: 'Design an API gateway in front of internal services.', keyPoints: ['Routing, auth, limits', 'Failure isolation', 'Observability'] },
+      { id: 'iv-sd-4', question: 'Design a model gateway with cost control.', keyPoints: ['Routing by cost and capability', 'Quotas per tenant', 'Usage accounting'] },
+      { id: 'iv-sd-5', question: 'Design a cache layer for read-heavy endpoints.', keyPoints: ['Key and TTL design', 'Invalidation strategy', 'Failure mode when the cache is down'] },
+    ],
+  },
+];
