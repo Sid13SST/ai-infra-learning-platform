@@ -100,7 +100,12 @@ export function ChatDrawer() {
   };
 
   if (!open) {
-    return <button className="drawer-toggle" onClick={() => setOpen(true)}>Ask the platform</button>;
+    return (
+      <button className="drawer-toggle" onClick={() => setOpen(true)}>
+        <span className="dt-full">Ask the platform</span>
+        <span className="dt-short">Ask</span>
+      </button>
+    );
   }
 
   return (

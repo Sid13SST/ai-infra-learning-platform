@@ -6,13 +6,13 @@ import { topicById, modules } from '../data/curriculum';
 import { lessonByTopic } from '../data/lessons';
 import { questionsByTopic } from '../data/questions';
 import { fmtShort } from '../store/dates';
-import { Card, MasteryBadge, Pill, Rich, SourceList } from '../components/ui';
+import { Card, MasteryBadge, Pill, PromptText, Rich, SourceList } from '../components/ui';
 import { QuizRunner } from '../components/Quiz';
 
 type Tab = 'learn' | 'practice' | 'test' | 'assess';
 
 export function TopicPage({ topicId }: { topicId: string }) {
-  const { state, markOpened, setPractical, setExplain } = useApp();
+  const { state, markOpened, setPractical, setExplain, setExercise } = useApp();
   const [tab, setTab] = useState<Tab>('learn');
   const topic = topicById.get(topicId);
   const plan = useMemo(() => makePlan(state), [state.settings]);
@@ -161,16 +161,29 @@ export function TopicPage({ topicId }: { topicId: string }) {
         <div className="stack">
           {lesson ? (
             <>
-              {lesson.exercises.map((exercise) => (
-                <Card key={exercise.prompt.slice(0, 40)} title={exercise.kind === 'coding' ? 'Coding exercise' : 'Debugging exercise'}>
-                  <p className="small" style={{ whiteSpace: 'pre-wrap' }}>{exercise.prompt}</p>
-                  <details>
-                    <summary className="small" style={{ cursor: 'pointer' }}>Show the reference solution</summary>
-                    <pre style={{ marginTop: 10 }}><code>{exercise.solution}</code></pre>
-                    <p className="tiny muted">{exercise.note}</p>
-                  </details>
-                </Card>
-              ))}
+              {lesson.exercises.map((exercise, index) => {
+                const key = `${topic.id}#${index}`;
+                const status = state.exercises[key]?.status;
+                return (
+                  <Card key={exercise.prompt.slice(0, 40)} title={exercise.kind === 'coding' ? 'Coding exercise' : 'Debugging exercise'}>
+                    <PromptText text={exercise.prompt} />
+                    <details>
+                      <summary className="small" style={{ cursor: 'pointer' }}>Show the reference solution</summary>
+                      <pre style={{ marginTop: 10 }}><code>{exercise.solution}</code></pre>
+                      <p className="tiny muted">{exercise.note}</p>
+                    </details>
+                    <div className="row wrap" style={{ marginTop: 10 }}>
+                      <span className="tiny dim">Record it, so exercise performance shows up in analytics:</span>
+                      <button className={status === 'done' ? 'sm primary' : 'sm'} onClick={() => setExercise(key, 'done')}>
+                        {status === 'done' ? 'Solved' : 'I solved it'}
+                      </button>
+                      <button className={status === 'needs-work' ? 'sm danger' : 'sm ghost'} onClick={() => setExercise(key, 'needs-work')}>
+                        {status === 'needs-work' ? 'Needs another pass' : 'Needs another pass'}
+                      </button>
+                    </div>
+                  </Card>
+                );
+              })}
               <Card title="Practical task evidence">
                 <p className="small muted">
                   Level 4 needs a practical task, not only quiz answers. Tick this when you have written and run the exercise yourself.

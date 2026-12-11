@@ -79,3 +79,17 @@ export function Rich({ text }: { text: string }) {
     </>
   );
 }
+
+/** Renders text that may contain ``` fenced code blocks. */
+export function PromptText({ text, className = 'small' }: { text: string; className?: string }) {
+  const parts = text.split(/```(?:[a-z]+)?\n?([\s\S]*?)```/g);
+  return (
+    <>
+      {parts.map((part, index) => {
+        if (index % 2 === 1) return <pre key={index}><code>{part.replace(/\n$/, '')}</code></pre>;
+        if (!part.trim()) return null;
+        return <p className={className} key={index} style={{ whiteSpace: 'pre-wrap' }}><Rich text={part.trim()} /></p>;
+      })}
+    </>
+  );
+}
