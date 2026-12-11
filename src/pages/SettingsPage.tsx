@@ -3,7 +3,7 @@ import { useApp } from '../store/state';
 import { makePlan } from '../store/selectors';
 import { providers } from '../ai/providers';
 import { topics } from '../data/curriculum';
-import { fmtShort } from '../store/dates';
+import { fmtShort, todayIso } from '../store/dates';
 import { Card, Pill } from '../components/ui';
 
 export function SettingsPage() {
@@ -46,6 +46,12 @@ export function SettingsPage() {
             <span>Start date (the plan generates 24 weeks from here)</span>
             <input type="date" value={state.settings.startDate} onChange={(event) => setSettings({ startDate: event.target.value })} />
           </label>
+          {state.settings.startDate !== todayIso() && (
+            <div className="row" style={{ marginTop: -8, marginBottom: 14 }}>
+              <button className="sm" onClick={() => setSettings({ startDate: todayIso(), shiftDays: 0 })}>Start the plan today</button>
+              <span className="tiny dim">moves every deadline to the new date</span>
+            </div>
+          )}
           <label className="field">
             <span>Hours per study day</span>
             <input type="number" min={1} max={12} step={0.5} value={state.settings.hoursPerDay} onChange={(event) => setSettings({ hoursPerDay: Number(event.target.value) })} />

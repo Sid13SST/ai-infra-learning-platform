@@ -7,7 +7,7 @@ import { projects } from '../data/projects';
 import { Bar, Card, MasteryBadge, Pill, Stat } from '../components/ui';
 
 export function Dashboard() {
-  const { state, logStudy } = useApp();
+  const { state, logStudy, setSettings } = useApp();
   const plan = useMemo(() => makePlan(state), [state.settings]);
   const summary = useMemo(() => summarise(state, plan), [state]);
   const today = todayIso();
@@ -15,6 +15,8 @@ export function Dashboard() {
   const week = weeks.find((w) => w.n === day?.week) ?? weeks[0];
   const deadline = plan.weekDeadline[week.n];
   const focusProject = projects.find((p) => p.weeks.includes(week.n));
+  const hasActivity = Object.keys(state.topics).length > 0 || Object.keys(state.studyLog).length > 0 || state.mocks.length > 0;
+  const startIsInPast = state.settings.startDate < today;
 
   return (
     <div className="main-wide">
@@ -31,6 +33,19 @@ export function Dashboard() {
           <Pill>{state.settings.hoursPerDay}h/day</Pill>
         </div>
       </div>
+
+      {!hasActivity && startIsInPast && (
+        <Card className="card-tight" title="Start date is before today" style={{ marginBottom: 16 }}>
+          <p className="small" style={{ marginBottom: 10 }}>
+            The plan is set to start on {fmtDate(state.settings.startDate)}, which is already {daysBetween(state.settings.startDate, today)} days ago,
+            and nothing has been recorded yet. Start the plan today so week 1 begins with you.
+          </p>
+          <div className="row wrap">
+            <button className="primary" onClick={() => setSettings({ startDate: today, shiftDays: 0 })}>Start the plan today</button>
+            <a className="btn ghost" href="#/settings" style={{ textDecoration: 'none' }}>Pick another date</a>
+          </div>
+        </Card>
+      )}
 
       <div className="grid grid-4" style={{ marginBottom: 16 }}>
         <Stat label="Overall completion" value={`${summary.completionPct}%`} sub={`${summary.mastered} of ${summary.total} topics at implement level`} tone="accent" />
