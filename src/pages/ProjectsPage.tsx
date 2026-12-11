@@ -67,7 +67,7 @@ export function ProjectsPage() {
               </div>
 
               <div className="row wrap" style={{ marginTop: 14, alignItems: 'flex-end', gap: 10 }}>
-                <label className="field" style={{ margin: 0, minWidth: 180 }}>
+                <label className="field" style={{ margin: 0, minWidth: 180, alignSelf: 'flex-end' }}>
                   <span>Status</span>
                   <select
                     value={progress.status}
