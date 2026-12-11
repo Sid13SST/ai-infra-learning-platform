@@ -2,6 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useS
 import type { AppState, MockRecord, Question, Settings } from '../types';
 import { computeLevel, emptyTopicProgress, scheduleReview } from './mastery';
 import { addDays, todayIso } from './dates';
+import { PROXY_MODEL } from '../ai/proxy';
 
 const STORAGE_KEY = 'ai-infra-learning-platform-v1';
 
@@ -12,9 +13,9 @@ export const DEFAULT_SETTINGS: Settings = {
   weeklyTargetHours: 18,
   shiftDays: 0,
   topicDelay: {},
-  provider: 'gemini',
+  provider: 'openrouter',
   apiKey: '',
-  model: 'gemini-2.0-flash',
+  model: PROXY_MODEL,
 };
 
 export function defaultState(): AppState {
@@ -30,6 +31,16 @@ export function defaultState(): AppState {
   };
 }
 
+// Older builds defaulted to a Gemini key. Free mode needs no key at all, so a
+// stored Gemini setting moves to the proxy instead of failing quietly.
+function migrateSettings(settings: Settings): Settings {
+  const provider = String(settings.provider);
+  if (provider !== 'openrouter' && provider !== 'sarvam') {
+    return { ...settings, provider: 'openrouter', model: PROXY_MODEL };
+  }
+  return settings;
+}
+
 function load(): AppState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -38,7 +49,7 @@ function load(): AppState {
     return {
       ...defaultState(),
       ...parsed,
-      settings: { ...DEFAULT_SETTINGS, ...parsed.settings },
+      settings: migrateSettings({ ...DEFAULT_SETTINGS, ...parsed.settings }),
       topics: parsed.topics ?? {},
       questions: parsed.questions ?? {},
       projects: parsed.projects ?? {},

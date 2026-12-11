@@ -109,8 +109,9 @@ export function SettingsPage() {
 
       <section className="section"><div className="section-head"><span className="section-title">Help assistant</span></div>
         <p className="small muted">
-          Bring your own key. The key is stored only in this browser's local storage, is never committed to the repository and is
-          never bundled with the app. Without a key the assistant searches the platform content locally and shows you the passages.
+          Free mode works with no key: the question goes to a small proxy that holds the OpenRouter key, so nothing secret is stored
+          in this browser or in the repository. A key of your own is optional, stored only in this browser's local storage, and used
+          when the free models are rate limited. Without either, the assistant searches the platform content locally and shows you the passages.
         </p>
         <div className="grid grid-2">
           <div>
@@ -119,12 +120,12 @@ export function SettingsPage() {
               <select
                 value={state.settings.provider}
                 onChange={(event) => {
-                  const id = event.target.value as 'gemini' | 'sarvam';
+                  const id = event.target.value as 'openrouter' | 'sarvam';
                   setSettings({ provider: id, model: providers[id].defaultModel });
                 }}
               >
-                <option value="gemini">Google Gemini</option>
-                <option value="sarvam">Sarvam AI</option>
+                <option value="openrouter">OpenRouter free (no key needed)</option>
+                <option value="sarvam">Sarvam AI (your own key)</option>
               </select>
             </label>
             <label className="field">
@@ -134,7 +135,7 @@ export function SettingsPage() {
           </div>
           <div>
             <label className="field">
-              <span>API key ({provider.label})</span>
+              <span>API key ({provider.label}), optional</span>
               <input
                 type="password"
                 value={state.settings.apiKey}
@@ -143,7 +144,7 @@ export function SettingsPage() {
               />
             </label>
             <div className="row wrap">
-              <Pill tone={state.settings.apiKey ? 'ok' : 'dim'}>{state.settings.apiKey ? 'key set in this browser' : 'no key, local mode'}</Pill>
+              <Pill tone={state.settings.apiKey ? 'ok' : 'dim'}>{state.settings.apiKey ? 'key set in this browser' : 'no key, free mode'}</Pill>
               <button className="sm ghost" onClick={() => setSettings({ apiKey: '' })}>Clear key</button>
             </div>
             <p className="tiny dim" style={{ marginTop: 8 }}>{provider.keyHelp}</p>
@@ -151,7 +152,8 @@ export function SettingsPage() {
         </div>
         <p className="tiny dim">
           The assistant is instructed to answer only from this platform's content, to name the topic and sources it used, and to say
-          plainly when the material does not cover a question. If the provider blocks browser requests, it falls back to local search.
+          plainly when the material does not cover a question. Free models allow 20 requests a minute and 50 a day; when that runs out,
+          or the proxy cannot be reached, it falls back to local search.
         </p>
       </section>
 

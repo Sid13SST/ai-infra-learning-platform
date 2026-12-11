@@ -166,7 +166,7 @@ export interface Settings {
   weeklyTargetHours: number;
   shiftDays: number;
   topicDelay: Record<string, number>;
-  provider: 'gemini' | 'sarvam';
+  provider: 'openrouter' | 'sarvam';
   apiKey: string;
   model: string;
 }

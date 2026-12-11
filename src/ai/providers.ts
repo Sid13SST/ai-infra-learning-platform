@@ -1,3 +1,5 @@
+import { PROXY_MODEL, PROXY_URL } from './proxy';
+
 export interface ChatMessage {
   role: 'user' | 'assistant';
   content: string;
@@ -12,7 +14,7 @@ export interface SendOptions {
 }
 
 export interface ChatProvider {
-  id: 'gemini' | 'sarvam';
+  id: 'openrouter' | 'sarvam';
   label: string;
   defaultModel: string;
   keyHelp: string;
@@ -30,28 +32,23 @@ async function readError(response: Response): Promise<string> {
   return `Request failed with HTTP ${response.status}. ${detail}`;
 }
 
-const gemini: ChatProvider = {
-  id: 'gemini',
-  label: 'Google Gemini',
-  defaultModel: 'gemini-2.0-flash',
-  keyHelp: 'Create a key in Google AI Studio and paste it here. It is stored only in this browser.',
-  async send({ apiKey, model, system, messages, signal }) {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-    const response = await fetch(url, {
+const openrouter: ChatProvider = {
+  id: 'openrouter',
+  label: 'OpenRouter free',
+  defaultModel: PROXY_MODEL,
+  keyHelp:
+    'Free mode needs no key. The request goes to a small proxy that holds the OpenRouter key, so nothing secret is stored in this browser. Free models allow 20 requests a minute and 50 a day; when that runs out the assistant falls back to local search.',
+  async send({ model, system, messages, signal }) {
+    const response = await fetch(`${PROXY_URL}/chat`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       signal,
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: system }] },
-        contents: messages.map((m) => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })),
-        generationConfig: { temperature: 0.2, maxOutputTokens: 1024 },
-      }),
+      body: JSON.stringify({ model, system, messages }),
     });
     if (!response.ok) throw new Error(await readError(response));
     const data = await response.json();
-    const parts = data?.candidates?.[0]?.content?.parts;
-    const text = Array.isArray(parts) ? parts.map((p: { text?: string }) => p.text ?? '').join('') : '';
-    if (!text.trim()) throw new Error('The provider returned an empty answer.');
+    const text = data?.answer;
+    if (typeof text !== 'string' || !text.trim()) throw new Error('The proxy returned an empty answer.');
     return text.trim();
   },
 };
@@ -80,7 +77,7 @@ const sarvam: ChatProvider = {
   },
 };
 
-export const providers: Record<ChatProvider['id'], ChatProvider> = { gemini, sarvam };
+export const providers: Record<ChatProvider['id'], ChatProvider> = { openrouter, sarvam };
 
 export function buildGroundedSystemPrompt(context: { topicTitle: string; kind: string; text: string; sources: { title: string; url: string }[] }[]): string {
   const contextBlock = context
