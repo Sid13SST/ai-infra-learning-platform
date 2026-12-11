@@ -91,6 +91,7 @@ export function buildGroundedSystemPrompt(context: { topicTitle: string; kind: s
     '2. If the context does not cover the question, say plainly that the platform does not cover it yet, name the nearest topic, and stop. Do not answer from general knowledge.',
     '3. Never invent facts, versions, prices or guarantees. No promise language.',
     '4. Keep answers short: a few sentences or a short list, aimed at an engineer revising.',
+    '5. Write plain text. No markdown: no asterisks for emphasis, no backticks, no headings, no tables.',
     '',
     'CONTEXT:',
     contextBlock || '(no matching content found)',

@@ -32,6 +32,15 @@ function PassageList({ passages }: { passages: Chunk[] }) {
   );
 }
 
+// The answer arrives as plain prose; a model that still slips in markdown
+// emphasis should not show the asterisks to him.
+function plainAnswer(text: string): string {
+  return text
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/^#{1,6}\s+/gm, '');
+}
+
 export function ChatDrawer() {
   const { state } = useApp();
   const [open, setOpen] = useState(false);
@@ -138,7 +147,9 @@ export function ChatDrawer() {
         )}
         {entries.map((entry, i) => (
           <div key={i}>
-            <div className={`msg ${entry.role}`} style={{ whiteSpace: 'pre-wrap' }}>{entry.text}</div>
+            <div className={`msg ${entry.role}`} style={{ whiteSpace: 'pre-wrap' }}>
+              {entry.role === 'assistant' ? plainAnswer(entry.text) : entry.text}
+            </div>
             {entry.passages && entry.passages.length > 0 && <PassageList passages={entry.passages} />}
           </div>
         ))}
