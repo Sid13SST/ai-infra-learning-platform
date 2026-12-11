@@ -157,7 +157,7 @@ export function InterviewPage() {
           ) : (
             <div className="stack">
               {state.mocks.slice(0, 8).map((mock) => (
-                <div key={mock.id} className="card card-tight" style={{ background: '#0e1218' }}>
+                <div key={mock.id} className="card card-tight inset">
                   <div className="row-between">
                     <span className="small">{mock.category}</span>
                     <span className="tiny mono dim">{mock.selfScore}/5</span>

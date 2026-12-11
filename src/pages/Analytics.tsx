@@ -279,7 +279,7 @@ export function Analytics() {
       <Card title="Interview readiness" className="card-tight" style={{ marginTop: 16 }}>
         <div className="grid grid-3">
           {mockByCategory.map((row) => (
-            <div key={row.title} className="card card-tight" style={{ background: '#0e1218' }}>
+            <div key={row.title} className="card card-tight inset">
               <div className="row-between">
                 <span className="small">{row.title}</span>
                 <span className="tiny mono dim">{row.count} mocks</span>

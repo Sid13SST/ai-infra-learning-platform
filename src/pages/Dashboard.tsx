@@ -59,7 +59,7 @@ export function Dashboard() {
         />
       </div>
 
-      <div className="grid grid-2">
+      <div className="grid grid-2" style={{ alignItems: 'start' }}>
         <Card title="Today's plan">
           {day?.study ? (
             <div className="stack">
