@@ -6,7 +6,7 @@ import { lessons } from '../data/lessons';
 import { projects } from '../data/projects';
 import { interviewCategories } from '../data/interview';
 import { fmtShort, todayIso, daysBetween, addDays } from '../store/dates';
-import { Bar, Card, MasteryBadge, Pill } from '../components/ui';
+import { Bar, MasteryBadge, Pill } from '../components/ui';
 import { computeLevel, LEVEL_SHORT } from '../store/mastery';
 
 export function Analytics() {
@@ -114,7 +114,7 @@ export function Analytics() {
       </div>
 
       <div className="grid grid-2" style={{ alignItems: 'start' }}>
-        <Card title="Module mastery">
+        <section className="section"><div className="section-head"><span className="section-title">Module mastery</span></div>
           <div className="stack">
             {summary.moduleMastery.map((module) => (
               <div key={module.id}>
@@ -126,10 +126,10 @@ export function Analytics() {
               </div>
             ))}
           </div>
-        </Card>
+        </section>
 
         <div className="stack">
-          <Card title="Mastery distribution">
+          <section className="section"><div className="section-head"><span className="section-title">Mastery distribution</span></div>
             <div className="stack">
               {levelCounts.map((row) => (
                 <div key={row.level}>
@@ -141,9 +141,9 @@ export function Analytics() {
                 </div>
               ))}
             </div>
-          </Card>
+          </section>
 
-          <Card title="Project milestones">
+          <section className="section"><div className="section-head"><span className="section-title">Project milestones</span></div>
             <div className="stack">
               {projectStats.rows.map((row) => (
                 <div key={row.id}>
@@ -156,12 +156,12 @@ export function Analytics() {
               ))}
             </div>
             <a className="btn sm" href="#/projects" style={{ textDecoration: 'none', marginTop: 10, display: 'inline-block' }}>Open project tracker</a>
-          </Card>
+          </section>
         </div>
       </div>
 
       <div className="grid grid-2" style={{ marginTop: 16 }}>
-        <Card title="Weak topics (below 70% accuracy)">
+        <section className="section"><div className="section-head"><span className="section-title">Weak topics (below 70% accuracy)</span></div>
           {summary.weakTopics.length === 0 ? (
             <p className="small dim">No topic is below 70% yet. Answer at least three questions per topic for this to be meaningful.</p>
           ) : (
@@ -177,9 +177,9 @@ export function Analytics() {
               ))}
             </div>
           )}
-        </Card>
+        </section>
 
-        <Card title="Coding exercises to finish">
+        <section className="section"><div className="section-head"><span className="section-title">Coding exercises to finish</span></div>
           {exerciseStats.outstanding.length === 0 ? (
             <p className="small dim">Every exercise in the written lessons is recorded as solved.</p>
           ) : (
@@ -195,11 +195,11 @@ export function Analytics() {
           <p className="tiny dim" style={{ marginTop: 8 }}>
             Record an exercise from the Practice tab of a topic: "I solved it" or "Needs another pass".
           </p>
-        </Card>
+        </section>
       </div>
 
       <div className="grid grid-2" style={{ marginTop: 16 }}>
-        <Card title="Weekly study minutes (logged)">
+        <section className="section"><div className="section-head"><span className="section-title">Weekly study minutes (logged)</span></div>
           <div className="stack">
             {weeksLogged.map((week) => (
               <div key={week.label}>
@@ -211,9 +211,9 @@ export function Analytics() {
               </div>
             ))}
           </div>
-        </Card>
+        </section>
 
-        <Card title="Deadline status">
+        <section className="section"><div className="section-head"><span className="section-title">Deadline status</span></div>
           {summary.overdueWeeks.length === 0 ? (
             <p className="small dim">No overdue weeks. Deadlines move with the start date, the plan shift and per-topic delays in Settings.</p>
           ) : (
@@ -229,22 +229,17 @@ export function Analytics() {
           <p className="tiny dim" style={{ marginTop: 10 }}>
             A topic counts as complete at level 4: assessment passed plus a practical task. Mastery, not page views, moves the dates.
           </p>
-        </Card>
+        </section>
       </div>
 
-      <Card
-        title="Topic mastery"
-        className="card-tight"
-        right={
+      <section className="section"><div className="section-head"><span className="section-title">Topic mastery</span><span>
           <select value={moduleFilter} onChange={(event) => setModuleFilter(event.target.value)} style={{ maxWidth: 220 }}>
             <option value="all">All modules</option>
             {modules.map((module) => (
               <option key={module.id} value={module.id}>{module.id}. {module.name}</option>
             ))}
           </select>
-        }
-        style={{ marginTop: 16 }}
-      >
+        </span></div>
         <div style={{ overflowX: 'auto' }}>
           <table className="table">
             <thead>
@@ -267,9 +262,9 @@ export function Analytics() {
             </tbody>
           </table>
         </div>
-      </Card>
+      </section>
 
-      <Card title="Interview readiness" className="card-tight" style={{ marginTop: 16 }}>
+      <section className="section"><div className="section-head"><span className="section-title">Interview readiness</span></div>
         <div className="grid grid-3">
           {mockByCategory.map((row) => (
             <div key={row.title} className="card card-tight inset">
@@ -284,7 +279,7 @@ export function Analytics() {
         <p className="tiny dim" style={{ marginTop: 10 }}>
           Readiness is reported as practice volume and your own scores, not as a prediction of an interview outcome.
         </p>
-      </Card>
+      </section>
     </div>
   );
 }

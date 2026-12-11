@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useApp } from '../store/state';
 import { interviewCategories } from '../data/interview';
 import { fmtDate } from '../store/dates';
-import { Card, Pill } from '../components/ui';
+import { Pill } from '../components/ui';
 
 function pick<T>(items: T[], count: number): T[] {
   const copy = [...items];
@@ -78,7 +78,7 @@ export function InterviewPage() {
   }, [remaining]);
 
   return (
-    <div className="main-wide">
+    <div className="page">
       <div className="topbar">
         <div>
           <div className="eyebrow">Interview preparation</div>
@@ -89,7 +89,7 @@ export function InterviewPage() {
       </div>
 
       {!running && (
-        <Card title="Start a mock">
+        <section className="section"><div className="section-head"><span className="section-title">Start a mock</span></div>
           <div className="row wrap" style={{ alignItems: 'flex-end', gap: 10 }}>
             <label className="field" style={{ margin: 0, minWidth: 280 }}>
               <span>Category</span>
@@ -104,12 +104,16 @@ export function InterviewPage() {
           <p className="tiny dim" style={{ marginTop: 10 }}>
             {category.minutesPerQuestion} minutes per question. Answer out loud first, then type the outline of what you said.
           </p>
-        </Card>
+        </section>
       )}
 
       {running && (
-        <Card title={`Question ${index + 1} of ${questions.length}`} right={<span className="timer">{mmss}</span>}>
-          <p style={{ whiteSpace: 'pre-wrap' }}>{questions[index]}</p>
+        <section className="section">
+          <div className="section-head">
+            <span className="section-title">Question {index + 1} of {questions.length}</span>
+            <span className="timer">{mmss}</span>
+          </div>
+          <p style={{ whiteSpace: 'pre-wrap', fontSize: 17 }}>{questions[index]}</p>
           <textarea
             value={answer}
             placeholder="Your answer: the mechanism, the complexity, the limits, the alternative you would consider."
@@ -125,11 +129,11 @@ export function InterviewPage() {
               </select>
             </label>
           </div>
-        </Card>
+        </section>
       )}
 
       <div className="grid grid-2" style={{ marginTop: 16 }}>
-        <Card title="Question bank">
+        <section className="section"><div className="section-head"><span className="section-title">Question bank</span></div>
           <div className="stack">
             {category.prompts.map((prompt) => (
               <div key={prompt.id}>
@@ -149,9 +153,9 @@ export function InterviewPage() {
               </div>
             ))}
           </div>
-        </Card>
+        </section>
 
-        <Card title="Mock history">
+        <section className="section"><div className="section-head"><span className="section-title">Mock history</span></div>
           {state.mocks.length === 0 ? (
             <p className="small dim">No mocks yet. Three timed mocks per category is the minimum before the interview weeks.</p>
           ) : (
@@ -167,7 +171,7 @@ export function InterviewPage() {
               ))}
             </div>
           )}
-        </Card>
+        </section>
       </div>
     </div>
   );

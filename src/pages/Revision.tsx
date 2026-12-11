@@ -3,7 +3,7 @@ import { useApp } from '../store/state';
 import { dueReviews, INTERVALS } from '../store/mastery';
 import { topicById } from '../data/curriculum';
 import { daysBetween, fmtShort, todayIso } from '../store/dates';
-import { Card, MasteryBadge, Pill } from '../components/ui';
+import { MasteryBadge, Pill } from '../components/ui';
 import { topicLevel } from '../store/selectors';
 
 export function Revision() {
@@ -22,7 +22,7 @@ export function Revision() {
     .slice(0, 8);
 
   return (
-    <div className="main-wide">
+    <div className="page">
       <div className="topbar">
         <div>
           <div className="eyebrow">Spaced repetition</div>
@@ -35,7 +35,7 @@ export function Revision() {
       </div>
 
       <div className="grid grid-2">
-        <Card title="Due now">
+        <section className="section"><div className="section-head"><span className="section-title">Due now</span></div>
           {due.length === 0 ? (
             <p className="small dim">Nothing due. The queue fills as you study topics and answer questions.</p>
           ) : (
@@ -62,10 +62,10 @@ export function Revision() {
               })}
             </div>
           )}
-        </Card>
+        </section>
 
         <div className="stack">
-          <Card title="Coming up">
+          <section className="section"><div className="section-head"><span className="section-title">Coming up</span></div>
             {upcoming.length === 0 ? (
               <p className="small dim">No scheduled reviews yet.</p>
             ) : (
@@ -78,9 +78,9 @@ export function Revision() {
                 ))}
               </div>
             )}
-          </Card>
+          </section>
 
-          <Card title="Questions you got wrong">
+          <section className="section"><div className="section-head"><span className="section-title">Questions you got wrong</span></div>
             {weak.length === 0 ? (
               <p className="small dim">No wrong answers recorded yet.</p>
             ) : (
@@ -96,16 +96,16 @@ export function Revision() {
                 </p>
               </div>
             )}
-          </Card>
+          </section>
         </div>
       </div>
 
-      <Card title="What to do on a review day" className="card-tight">
+      <section className="section"><div className="section-head"><span className="section-title">What to do on a review day</span></div>
         <p className="small muted" style={{ margin: 0 }}>
           Answer the topic's practice questions before pressing either button. Pressing "I recalled it" without testing yourself
           inflates the mastery numbers and hides the gaps the queue exists to find.
         </p>
-      </Card>
+      </section>
     </div>
   );
 }

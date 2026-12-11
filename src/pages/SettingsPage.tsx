@@ -4,7 +4,7 @@ import { makePlan } from '../store/selectors';
 import { providers } from '../ai/providers';
 import { topics } from '../data/curriculum';
 import { fmtShort, todayIso } from '../store/dates';
-import { Card, Pill } from '../components/ui';
+import { Pill } from '../components/ui';
 
 export function SettingsPage() {
   const { state, setSettings, setTopicDelay, importState, resetAll } = useApp();
@@ -31,7 +31,7 @@ export function SettingsPage() {
   };
 
   return (
-    <div className="main-wide">
+    <div className="page">
       <div className="topbar">
         <div>
           <div className="eyebrow">Control</div>
@@ -41,7 +41,7 @@ export function SettingsPage() {
       </div>
 
       <div className="grid grid-2">
-        <Card title="Study plan">
+        <section className="section"><div className="section-head"><span className="section-title">Study plan</span></div>
           <label className="field">
             <span>Start date (the plan generates 24 weeks from here)</span>
             <input type="date" value={state.settings.startDate} onChange={(event) => setSettings({ startDate: event.target.value })} />
@@ -68,9 +68,9 @@ export function SettingsPage() {
             <span>Shift the whole plan (days)</span>
             <input type="number" min={-60} max={60} value={state.settings.shiftDays} onChange={(event) => setSettings({ shiftDays: Number(event.target.value) })} />
           </label>
-        </Card>
+        </section>
 
-        <Card title="Deadline adjustments">
+        <section className="section"><div className="section-head"><span className="section-title">Deadline adjustments</span></div>
           <p className="small muted">
             Move one topic without moving the rest. Use it when a topic needs longer, not to silence an overdue marker.
           </p>
@@ -104,10 +104,10 @@ export function SettingsPage() {
               ))}
             </div>
           )}
-        </Card>
+        </section>
       </div>
 
-      <Card title="Help assistant" style={{ marginTop: 16 }}>
+      <section className="section"><div className="section-head"><span className="section-title">Help assistant</span></div>
         <p className="small muted">
           Bring your own key. The key is stored only in this browser's local storage, is never committed to the repository and is
           never bundled with the app. Without a key the assistant searches the platform content locally and shows you the passages.
@@ -153,9 +153,9 @@ export function SettingsPage() {
           The assistant is instructed to answer only from this platform's content, to name the topic and sources it used, and to say
           plainly when the material does not cover a question. If the provider blocks browser requests, it falls back to local search.
         </p>
-      </Card>
+      </section>
 
-      <Card title="Your data" style={{ marginTop: 16 }}>
+      <section className="section"><div className="section-head"><span className="section-title">Your data</span></div>
         <div className="row wrap">
           <button className="primary" onClick={exportJson}>Export progress (JSON)</button>
           <button onClick={() => fileRef.current?.click()}>Import progress</button>
@@ -183,7 +183,7 @@ export function SettingsPage() {
           Progress, answers, scores, deadlines and settings live in localStorage under a single key. Export writes a JSON file you own;
           import restores it on any machine. The assistant key travels with the export, so remove it before sharing a file.
         </p>
-      </Card>
+      </section>
     </div>
   );
 }

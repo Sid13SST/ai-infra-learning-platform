@@ -664,3 +664,9 @@ body { font-size: 16px; }
 .week-name { font-size: 21px; }
 .strip-value { font-size: 34px; }
 @media (max-width: 860px) { .page-title { font-size: 32px; } .strip-value { font-size: 26px; } }
+
+/* phone schedule: the time range must never wrap */
+@media (max-width: 860px) {
+  .sched-row { grid-template-columns: 74px minmax(0, 1fr); }
+  .sched-time { white-space: nowrap; font-size: 11px; letter-spacing: -0.02em; }
+}

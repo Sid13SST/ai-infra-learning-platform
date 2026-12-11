@@ -3,14 +3,14 @@ import { useApp } from '../store/state';
 import { projects } from '../data/projects';
 import { makePlan } from '../store/selectors';
 import { fmtShort } from '../store/dates';
-import { Card, Pill, Bar } from '../components/ui';
+import { Bar } from '../components/ui';
 
 export function ProjectsPage() {
   const { state, setProject, toggleMilestone } = useApp();
   const plan = useMemo(() => makePlan(state), [state.settings]);
 
   return (
-    <div className="main-wide">
+    <div className="page">
       <div className="topbar">
         <div>
           <div className="eyebrow">Five projects</div>
@@ -26,8 +26,9 @@ export function ProjectsPage() {
           const pct = Math.round((done / project.milestones.length) * 100);
           const deadline = plan.weekDeadline[Math.max(...project.weeks)];
           return (
-            <Card key={project.id} title={project.title} right={<Pill tone={progress.status === 'done' ? 'ok' : progress.status === 'in-progress' ? 'teal' : 'dim'}>{progress.status.replace('-', ' ')}</Pill>}>
-              <p className="small">{project.goal}</p>
+            <section className="section">
+              <h2 className="week-name">{project.title}</h2>
+              <p className="page-lede" style={{ margin: 0 }}>{project.goal}</p>
               <div className="row-between" style={{ marginBottom: 10 }}>
                 <div className="tiny dim">
                   Weeks {project.weeks.join(', ')}{deadline ? ` / checkpoint due ${fmtShort(deadline)}` : ''}
@@ -86,7 +87,7 @@ export function ProjectsPage() {
                   />
                 </label>
               </div>
-            </Card>
+            </section>
           );
         })}
       </div>
