@@ -10,12 +10,13 @@ await p.click('.drawer-toggle');
 await sleep(400);
 
 async function ask(q, file) {
+  const before = await p.evaluate(() => document.querySelectorAll('.msg.assistant').length);
   await p.type('.drawer-foot input', q, { delay: 5 });
   await sleep(150);
   await p.click('.drawer-foot button');
   for (let i = 0; i < 75; i += 1) {
     const n = await p.evaluate(() => document.querySelectorAll('.msg.assistant').length);
-    if (n > 0) break;
+    if (n > before) break;
     await sleep(1000);
   }
   await sleep(1500);
@@ -30,6 +31,5 @@ async function ask(q, file) {
   return last;
 }
 
-await ask('I have rice, eggs and half an onion. What can I cook in 15 minutes?', '/tmp/design/gen-cook.png');
 await ask('Will it rain in Bengaluru tomorrow evening?', '/tmp/design/gen-weather.png');
 await b.close();
