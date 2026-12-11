@@ -41,7 +41,7 @@ export function Calendar() {
     : mondayOf(cursor);
   const cellCount = mode === 'month' ? 42 : 7;
   const cells = Array.from({ length: cellCount }, (_, i) => addDays(gridStart, i));
-  const monthLabel = fmtDate(`${cursor.slice(0, 7)}-01`).split(' ').slice(1, 4).join(' ');
+  const monthLabel = parseIso(`${cursor.slice(0, 7)}-01`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
   const weekLabel = `${fmtDate(gridStart)} - ${fmtDate(addDays(gridStart, 6))}`;
 
   const move = (delta: number) => {
