@@ -486,7 +486,7 @@ pre code { background: none; border: 0; padding: 0; font-size: var(--t-sm); }
 @media (max-width: 860px) {
   .app { grid-template-columns: 1fr; }
   .sidebar { display: none; }
-  .main { padding: var(--s4) var(--s4) calc(var(--s7) + var(--s6)); }
+  .main { padding: var(--s4) var(--s4) calc(var(--s7) + var(--s6) + 64px); }
   .grid-2, .grid-3, .grid-4 { grid-template-columns: minmax(0, 1fr); }
   h1 { font-size: var(--t-lg); }
   .card-value { font-size: var(--t-xl); }
