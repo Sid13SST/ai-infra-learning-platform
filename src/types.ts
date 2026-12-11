@@ -171,12 +171,18 @@ export interface Settings {
   model: string;
 }
 
+export interface ExerciseProgress {
+  status: 'done' | 'needs-work';
+  at: string;
+}
+
 export interface AppState {
   version: number;
   settings: Settings;
   topics: Record<string, TopicProgress>;
   questions: Record<string, QuestionProgress>;
   projects: Record<string, ProjectProgress>;
+  exercises: Record<string, ExerciseProgress>;
   mocks: MockRecord[];
   studyLog: Record<string, number>;
 }

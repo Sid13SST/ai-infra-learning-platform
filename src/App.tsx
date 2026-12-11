@@ -3,6 +3,7 @@ import { useApp } from './store/state';
 import { dueReviews } from './store/mastery';
 import { Dashboard } from './pages/Dashboard';
 import { Curriculum } from './pages/Curriculum';
+import { Calendar } from './pages/Calendar';
 import { TopicPage } from './pages/TopicPage';
 import { Revision } from './pages/Revision';
 import { ProjectsPage } from './pages/ProjectsPage';
@@ -28,6 +29,7 @@ function useRoute() {
 const NAV = [
   { path: '/', label: 'Dashboard' },
   { path: '/curriculum', label: 'Curriculum' },
+  { path: '/calendar', label: 'Calendar' },
   { path: '/revision', label: 'Revision' },
   { path: '/projects', label: 'Projects' },
   { path: '/interview', label: 'Interview' },
@@ -44,6 +46,7 @@ export default function App() {
     if (route.startsWith('/topic/')) return <TopicPage topicId={route.slice('/topic/'.length)} />;
     switch (route) {
       case '/curriculum': return <Curriculum />;
+      case '/calendar': return <Calendar />;
       case '/revision': return <Revision />;
       case '/projects': return <ProjectsPage />;
       case '/interview': return <InterviewPage />;

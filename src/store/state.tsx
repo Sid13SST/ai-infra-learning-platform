@@ -24,6 +24,7 @@ export function defaultState(): AppState {
     topics: {},
     questions: {},
     projects: {},
+    exercises: {},
     mocks: [],
     studyLog: {},
   };
@@ -41,6 +42,7 @@ function load(): AppState {
       topics: parsed.topics ?? {},
       questions: parsed.questions ?? {},
       projects: parsed.projects ?? {},
+      exercises: parsed.exercises ?? {},
       mocks: parsed.mocks ?? [],
       studyLog: parsed.studyLog ?? {},
     };
@@ -62,6 +64,7 @@ interface Ctx {
   setTopicDelay: (topicId: string, days: number) => void;
   setProject: (projectId: string, patch: Partial<AppState['projects'][string]>) => void;
   toggleMilestone: (projectId: string, milestoneId: string) => void;
+  setExercise: (key: string, status: 'done' | 'needs-work') => void;
   addMock: (mock: MockRecord) => void;
   logStudy: (date: string, minutes: number) => void;
   importState: (json: string) => string;
@@ -192,6 +195,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     });
   }, [update]);
 
+  const setExercise = useCallback((key: string, status: 'done' | 'needs-work') => {
+    update((draft) => {
+      if (draft.exercises[key]?.status === status) delete draft.exercises[key];
+      else draft.exercises[key] = { status, at: new Date().toISOString() };
+      return draft;
+    });
+  }, [update]);
+
   const addMock = useCallback((mock: MockRecord) => {
     update((draft) => {
       draft.mocks = [mock, ...draft.mocks].slice(0, 200);
@@ -223,9 +234,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const value = useMemo<Ctx>(() => ({
     state, update, markOpened, recordAnswer, recordAssessment, setPractical, setExplain, reviewTopic,
-    setSettings, setTopicDelay, setProject, toggleMilestone, addMock, logStudy, importState, resetAll,
+    setSettings, setTopicDelay, setProject, toggleMilestone, setExercise, addMock, logStudy, importState, resetAll,
   }), [state, update, markOpened, recordAnswer, recordAssessment, setPractical, setExplain, reviewTopic,
-    setSettings, setTopicDelay, setProject, toggleMilestone, addMock, logStudy, importState, resetAll]);
+    setSettings, setTopicDelay, setProject, toggleMilestone, setExercise, addMock, logStudy, importState, resetAll]);
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 }
