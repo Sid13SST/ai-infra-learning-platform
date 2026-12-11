@@ -543,6 +543,10 @@ pre code { background: none; border: 0; padding: 0; font-size: var(--t-sm); }
   .card { padding: var(--s3); }
 }
 
+.due-item { padding: var(--s3) 0; border-bottom: 1px solid var(--border); }
+.due-item:first-child { border-top: 1px solid var(--border); }
+.btn.sm { white-space: nowrap; }
+
 /* assistant button label swap */
 .drawer-toggle .dt-short { display: none; }
 @media (max-width: 860px) {

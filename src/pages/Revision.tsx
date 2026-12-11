@@ -44,7 +44,7 @@ export function Revision() {
                 const topic = topicById.get(item.topicId);
                 const overdue = daysBetween(item.dueAt, today);
                 return (
-                  <div key={item.topicId} className="card card-tight inset">
+                  <div key={item.topicId} className="due-item">
                     <div className="row-between" style={{ marginBottom: 6 }}>
                       <a className="small" href={`#/topic/${item.topicId}`}>{topic?.title ?? item.topicId}</a>
                       <MasteryBadge level={topicLevel(state, item.topicId)} />
