@@ -114,7 +114,7 @@ export function ChatDrawer() {
   if (!open) {
     return (
       <button className="drawer-toggle" onClick={() => setOpen(true)}>
-        <span className="dt-full">Ask the platform</span>
+        <span className="dt-full">Ask anything</span>
         <span className="dt-short">Ask</span>
       </button>
     );
@@ -124,7 +124,7 @@ export function ChatDrawer() {
     <div className="drawer" role="dialog" aria-label="Platform help assistant">
       <div className="drawer-head">
         <div>
-          <div style={{ fontSize: 13, fontWeight: 600 }}>Ask the platform</div>
+          <div style={{ fontSize: 13, fontWeight: 600 }}>Ask anything</div>
           <div className="tiny dim">{canAsk ? `${provider.label} / ${state.settings.model}` : 'local search mode (no model set)'}</div>
         </div>
         <button className="ghost sm" onClick={() => setOpen(false)}>Close</button>

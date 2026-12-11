@@ -31,5 +31,6 @@ async function ask(q, file) {
   return last;
 }
 
+await ask('I have rice, eggs and half an onion. What can I cook in 15 minutes?', '/tmp/design/gen-cook.png');
 await ask('Will it rain in Bengaluru tomorrow evening?', '/tmp/design/gen-weather.png');
 await b.close();
