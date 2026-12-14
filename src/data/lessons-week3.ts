@@ -12,15 +12,17 @@ export const week3Lessons: Lesson[] = [
     ],
     sections: [
       {
-        heading: 'A request and a response are text with a shape',
+        heading: 'A request and a response have a defined shape',
         paragraphs: [
-          'An HTTP request is a method, a target, a protocol version, a set of headers and an optional body. A response is a status code with a reason phrase, headers and an optional body. Everything a backend does with a request starts from those five parts, and RFC 9110 defines what each one means.',
-          '`Content-Type` describes the representation in the body, and `Accept` says what the client can read. A JSON API is a convention built on top of these, not a separate protocol: the same request could have carried form data or an image with a different `Content-Type`.',
+          'Semantically, a request is a method, a request target, header fields and optional content. A response is a status code, header fields and optional content. RFC 9110 defines those parts and what each one means, and that meaning is the same in every version of HTTP.',
+          'How the parts are written down depends on the version, and this is where most confusion starts. HTTP/1.1 serialises them as text: a start line of `method SP request-target SP HTTP-version` for a request, or `HTTP-version SP status-code SP [ reason-phrase ]` for a response, with field lines after it (RFC 9112). The reason phrase is optional even there. HTTP/2 and HTTP/3 carry the same information as binary frames, with pseudo-header fields such as `:method`, `:path`, `:scheme`, `:authority` and `:status`, and no reason phrase at all (RFC 9113).',
+          '`Content-Type` describes the representation in the content, and `Accept` says what the client can read. A JSON API is a convention built on top of these, not a separate protocol: the same request could have carried form data or an image with a different `Content-Type`.',
         ],
         bullets: [
-          '`Host` is required in HTTP/1.1 and selects the virtual host.',
+          '`Host` is required in HTTP/1.1 and selects the virtual host; in HTTP/2 and HTTP/3 the same value travels in the `:authority` pseudo-header.',
           '`Authorization` carries the credential; the scheme (`Bearer`, `Basic`) decides how it is read.',
           'A body on a `GET` has no defined meaning for caches and intermediaries, so do not rely on one.',
+          'The protocol version is part of the start line in HTTP/1.1, and of the connection and frame layer in HTTP/2 and HTTP/3, not a field of the message semantics.',
         ],
       },
       {
@@ -65,7 +67,7 @@ export const week3Lessons: Lesson[] = [
     ],
     examples: [
       {
-        title: 'The same endpoint, read as text',
+        title: 'The same endpoint on the HTTP/1.1 wire',
         code: `POST /v1/orders HTTP/1.1
 Host: api.example.com
 Content-Type: application/json
@@ -80,7 +82,7 @@ Content-Type: application/json
 Cache-Control: no-store
 
 {"id": "8f14e45", "status": "pending"}`,
-        note: 'Method, target, headers and body on the way in; status, headers and body on the way out. Nothing else exists on the wire.',
+        note: 'HTTP/1.1 wire format: start line, field lines, content. HTTP/2 sends the same request as HEADERS and DATA frames with `:method`, `:path` and `:authority` pseudo-headers, and the response carries `:status` with no reason phrase.',
       },
       {
         title: 'Why a retried POST duplicates and a retried PUT does not',
@@ -152,7 +154,7 @@ POST /invoices (over the limit)     -> 429 Too Many Requests + Retry-After`,
       'Where does the `Location` header belong, and what does it point at?',
       'What does statelessness mean for how you store a session?',
     ],
-    sources: [SRC.mdnHttp, SRC.mdnMethods, SRC.mdnStatus, SRC.rfc9110],
+    sources: [SRC.mdnHttp, SRC.mdnMethods, SRC.mdnStatus, SRC.rfc9110, SRC.rfc9112, SRC.rfc9113],
   },
   {
     topicId: 'b2-fastapi',

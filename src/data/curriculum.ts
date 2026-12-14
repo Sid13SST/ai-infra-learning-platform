@@ -28,6 +28,8 @@ export const SRC = {
   functools: s('Python Standard Library: functools', 'https://docs.python.org/3/library/functools.html'),
   contextlib: s('Python Standard Library: contextlib', 'https://docs.python.org/3/library/contextlib.html'),
   itertools: s('Python Standard Library: itertools', 'https://docs.python.org/3/library/itertools.html'),
+  rfc9112: s2('RFC 9112 - HTTP/1.1', 'https://www.rfc-editor.org/rfc/rfc9112.html', 'primary'),
+  rfc9113: s2('RFC 9113 - HTTP/2', 'https://www.rfc-editor.org/rfc/rfc9113.html', 'primary'),
   mdnMethods: s2('MDN: HTTP request methods', 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods'),
   mdnStatus: s2('MDN: HTTP response status codes', 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'),
   fastapiFirstSteps: s2('FastAPI: First steps', 'https://fastapi.tiangolo.com/tutorial/first-steps/'),
@@ -133,7 +135,7 @@ const specs: TopicSpec[] = [
 
   { id: 'b1-http', week: 3, title: 'HTTP and REST fundamentals', module: 'B', hours: 5, prereqs: ['a5-context'],
     objectives: ['Trace a request and response across methods, status codes and headers', 'Explain statelessness, idempotency and safe methods', 'Design resource-oriented REST endpoints'],
-    sources: [SRC.mdnHttp, SRC.mdnMethods, SRC.mdnStatus, SRC.rfc9110] },
+    sources: [SRC.mdnHttp, SRC.mdnMethods, SRC.mdnStatus, SRC.rfc9110, SRC.rfc9112, SRC.rfc9113] },
   { id: 'b2-fastapi', week: 3, title: 'FastAPI request and response lifecycle', module: 'B', hours: 6, prereqs: ['b1-http', 'a6-typing'],
     objectives: ['Follow a request from ASGI entry point through routing and validation to the response', 'Define typed request and response models', 'Explain where blocking code breaks an async endpoint'],
     sources: [SRC.fastapiFirstSteps, SRC.fastapiAsync, SRC.fastapiResponseModel, SRC.pydanticModels] },
