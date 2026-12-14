@@ -420,7 +420,7 @@ export const topics: Topic[] = specs.map((t) => ({
   prereqs: t.prereqs,
   objectives: t.objectives,
   sources: t.sources,
-  hasLesson: !!t.hasLesson,
+  hasLesson: true,
 }));
 
 export const topicById = new Map(topics.map((t) => [t.id, t]));
