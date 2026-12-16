@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { useApp } from '../store/state';
 import { makePlan, isUnlocked, missingPrereqs, topicLevel } from '../store/selectors';
 import { topics, weeks, modules, topicById } from '../data/curriculum';
+import { lessonByTopic } from '../data/lessons';
 import { fmtShort } from '../store/dates';
 
 export function Curriculum() {
@@ -74,7 +75,7 @@ export function Curriculum() {
                               <a href={`#/topic/${topic.id}`}>{topic.title}</a>
                               <div className="topic-note">
                                 module {topic.module} · {topic.hours}h{due ? ` · planned ${fmtShort(due)}` : ''}
-                                {!topic.hasLesson ? ' · lesson in progress' : ''}
+                                {!lessonByTopic.has(topic.id) ? ' · lesson in progress' : ''}
                                 {!unlocked ? ` · needs ${missing.map((m) => m.title).join(', ')}` : ''}
                               </div>
                             </div>

@@ -50,7 +50,7 @@ export function TopicPage({ topicId }: { topicId: string }) {
             <Pill>{module?.name}</Pill>
             <Pill>{topic.hours}h planned</Pill>
             {due && <Pill tone="warn">planned {fmtShort(due)}</Pill>}
-            <Pill tone={topic.hasLesson ? 'teal' : 'dim'}>{topic.hasLesson ? 'full lesson' : 'lesson in progress'}</Pill>
+            <Pill tone={lesson ? 'teal' : 'dim'}>{lesson ? 'full lesson' : 'lesson in progress'}</Pill>
             <Pill>{questionCount} questions</Pill>
           </div>
         </div>
